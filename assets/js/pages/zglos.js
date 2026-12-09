@@ -116,7 +116,7 @@
         var v = (p.tagName === 'SELECT' ? (p.value ? p.options[p.selectedIndex].text : '') : p.value).trim();
         if (v) wart.push(v);
       });
-      var t = wart.slice(0, 3).join(' · ');
+      var t = wart.slice(0, 3).join(', ');
       return t.length > 70 ? t.slice(0, 68) + '…' : t;
     }
 

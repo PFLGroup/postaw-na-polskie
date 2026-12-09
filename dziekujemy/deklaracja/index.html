@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sprawdź skrzynkę · Postaw na Polskie</title>
+<title>Sprawdź skrzynkę | Postaw na Polskie</title>
 <meta name="description" content="Prawie gotowe. Kliknij link w e-mailu, a Twój podpis pod deklaracją „Stawiam na polskie” wejdzie do licznika.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://postawnapolskie.pl/dziekujemy/deklaracja/">
@@ -15,21 +15,32 @@
 <meta property="og:image" content="https://postawnapolskie.pl/assets/img/og.png">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ac0311">
+<meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../../assets/fonts/poltawski-nowy-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/fonts/atkinson-hyperlegible-next-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../../assets/css/fonts.css">
 <link rel="stylesheet" href="../../assets/css/base.css">
 <link rel="stylesheet" href="../../assets/css/pages/formularze.css">
 <script src="../../assets/js/main.js" defer></script>
+<script>try{var t=localStorage.getItem('pnp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="wrap">
-    <a class="znak" href="../../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__kod" aria-hidden="true"></span>Postaw na Polskie</a>
+    <a class="znak" href="../../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__pin" aria-hidden="true"></span>Postaw na Polskie</a>
+    <nav class="naglowek__nav" aria-label="Skróty">
+      <a href="../../katalog/index.html">Mapa firm</a>
+      <a href="../../dlaczego/index.html">Dowody</a>
+      <a href="../../jak-rozpoznac/index.html">Jak rozpoznać</a>
+      <a href="../../manifest/index.html">Manifest</a>
+      <a href="../../dla-firm/index.html">Dla firm</a>
+    </nav>
     <div class="naglowek__akcje">
       <a class="cta" href="../../deklaracja/index.html">Podpisz deklarację</a>
+      <button class="motyw" type="button" data-motyw aria-label="Przełącz motyw jasny lub ciemny"><span aria-hidden="true"></span></button>
       <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -40,10 +51,10 @@
     <nav aria-label="Główna">
       <ol>
         <li><a href="../../index.html">Start</a></li>
-        <li><a href="../../manifest/index.html">Manifest</a></li>
+        <li><a href="../../katalog/index.html">Mapa firm z Polski</a></li>
         <li><a href="../../dlaczego/index.html">Dlaczego to działa</a></li>
         <li><a href="../../jak-rozpoznac/index.html">Jak rozpoznać polski produkt</a></li>
-        <li><a href="../../katalog/index.html">Polskie marki</a></li>
+        <li><a href="../../manifest/index.html">Manifest</a></li>
         <li><a href="../../zglos-firme/index.html">Zgłoś firmę</a></li>
         <li><a href="../../deklaracja/index.html">Podpisz deklarację</a></li>
         <li><a href="../../dla-firm/index.html">Dla firm</a></li>
@@ -73,7 +84,7 @@
           </dl>
         </div>
         <!-- PONOWNA WYSYŁKA: przycisk „Wyślij link jeszcze raz” wymaga backendu (endpoint resend). Wpiąć tutaj jako <button class="cta cta--obrys">.
-             KROK 2 (po kliknięciu linku w e-mailu) to osobna strona backendu: „Jesteś osobą numer [N].” + „Przeglądaj katalog” · „Udostępnij, że podpisałem(-am)” (STRUKTURA_I_TEKSTY 6.4). -->
+             KROK 2 (po kliknięciu linku w e-mailu) to osobna strona backendu: „Jesteś osobą numer [N].” + „Przeglądaj katalog”, „Udostępnij, że podpisałem(-am)” (STRUKTURA_I_TEKSTY 6.4). -->
       </div>
     </div>
   </section>
@@ -83,13 +94,13 @@
     <div class="wrap siatka uklad">
       <div class="uklad__glowny">
         <div class="f-twoja">
-          <h2 class="h-xl">Twoja etykieta czeka.</h2>
-          <p>Wpisz imię w wierszu „Kupujący” i pobierz etykietę jako obrazek PNG. Możesz go wrzucić na profil albo wysłać znajomym.</p>
-          <p><a class="cta" href="../../index.html#poz-07">Pobierz etykietę z imieniem</a></p>
+          <h2 class="h-xl">Znajdź pierwszą firmę z adresem.</h2>
+          <p>Na mapie są firmy z polskim kapitałem, każda z adresem siedziby i źródłem. Wybierz jedną, której jeszcze nie znasz.</p>
+          <p><a class="cta" href="../../katalog/index.html">Otwórz mapę firm</a></p>
         </div>
         <h2 id="krok-h" class="h-xl">Powiedz o tym jednej osobie.</h2>
         <p>Trzecie zobowiązanie zaczyna się teraz. Jeden link wysłany znajomym znaczy więcej niż baner.</p>
-      <ul class="udostepnij" role="list">
+      <ul class="udostepnij">
         <li><a class="cta cta--obrys" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpostawnapolskie.pl%2Fdeklaracja%2F%3Futm_source%3Dfacebook%26utm_medium%3Dsocial%26utm_campaign%3Dpostaw-na-polskie%26utm_content%3Dpodpis&amp;hashtag=%23PostawNaPolskie" target="_blank" rel="noopener">Udostępnij na Facebooku<span class="sr-only"> (otwiera nowe okno)</span></a></li>
         <li><a class="cta cta--obrys" href="https://twitter.com/intent/tweet?text=Podpisa%C5%82em%28-am%29%20deklaracj%C4%99%20%E2%80%9EStawiam%20na%20polskie%E2%80%9D.%20Nie%20chodzi%20o%20bojkot.%20Kiedy%20mam%20wyb%C3%B3r%2C%20sprawdzam%2C%20czy%20kupuj%C4%99%20od%20firmy%20z%20Polski.%20%23PostawNaPolskie&amp;url=https%3A%2F%2Fpostawnapolskie.pl%2Fdeklaracja%2F%3Futm_source%3Dx%26utm_medium%3Dsocial%26utm_campaign%3Dpostaw-na-polskie%26utm_content%3Dpodpis" target="_blank" rel="noopener">Udostępnij na X<span class="sr-only"> (otwiera nowe okno)</span></a></li>
         <li><a class="cta cta--obrys" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fpostawnapolskie.pl%2Fdeklaracja%2F%3Futm_source%3Dlinkedin%26utm_medium%3Dsocial%26utm_campaign%3Dpostaw-na-polskie%26utm_content%3Dpodpis" target="_blank" rel="noopener">Udostępnij na LinkedInie<span class="sr-only"> (otwiera nowe okno)</span></a></li>
@@ -116,8 +127,8 @@ Dołączysz? postawnapolskie.pl/deklaracja
         <dl class="wiersze">
           <div class="wiersz"><dt>Nazwa</dt><dd>Postaw na Polskie</dd></div>
           <div class="wiersz"><dt>Rodzaj</dt><dd>Kampania społeczna</dd></div>
-          <div class="wiersz"><dt>Organizator</dt><dd>[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</dd></div>
-          <div class="wiersz"><dt>Kontakt</dt><dd>[WYPEŁNIA KLIENT: e-mail]</dd></div>
+          <div class="wiersz"><dt>Organizator</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</span></dd></div>
+          <div class="wiersz"><dt>Kontakt</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: e-mail]</span></dd></div>
         </dl>
       </div>
       <nav aria-label="Kampania">
@@ -125,8 +136,9 @@ Dołączysz? postawnapolskie.pl/deklaracja
         <ul>
           <li><a href="../../manifest/index.html">Manifest</a></li>
           <li><a href="../../dlaczego/index.html">Dowody</a></li>
-          <li><a href="../../katalog/index.html">Katalog</a></li>
+          <li><a href="../../katalog/index.html">Mapa firm</a></li>
           <li><a href="../../zasady-katalogu/index.html">Zasady katalogu</a></li>
+          <li><a href="../../zglos-firme/index.html">Zgłoś firmę</a></li>
           <li><a href="../../dla-firm/index.html">Dla firm</a></li>
           <li><a href="../../media/index.html">Media</a></li>
           <li><a href="../../kontakt/index.html">Kontakt</a></li>
@@ -139,11 +151,13 @@ Dołączysz? postawnapolskie.pl/deklaracja
           <li><a href="../../prywatnosc/index.html">Prywatność i cookies</a></li>
           <li><a href="../../dostepnosc/index.html">Dostępność</a></li>
         </ul>
-        <div class="kod-kreskowy" role="img" aria-label="Ozdobny kod kreskowy"></div>
       </nav>
     </div>
-    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. [WYPEŁNIA KLIENT: potwierdzić]</p>
-    <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: potwierdzić]</span></p>
+    <div class="stopka__dol">
+      <p class="stopka__zdjecia">Zdjęcia: Wikimedia Commons, licencje CC0 i CC BY (autor i licencja w podpisie każdego zdjęcia). Mapa: Natural Earth, domena publiczna.</p>
+      <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    </div>
   </div>
 </footer>
 </body>

@@ -283,3 +283,49 @@ main:has(> .t-pelny:last-child) + .stopka { margin-top: 0; border-top: 0; }
 .t-media-dalej .h-l { margin: 0 0 var(--s-1); }
 .t-media-dalej p:not(.h-l) { font-size: var(--t-s); }
 @media (max-width: 960px) { .t-media-dalej { grid-column: 1 / -1; } }
+
+/* ===================== v2-C „Tu się robi”: nadpisania podstron treściowych ===================== */
+/* numer argumentu: cichy, zdaniowy (bez wersalików) */
+.t-arg__nr, .t-post__kanal { letter-spacing: 0; text-transform: none; font-size: var(--t-s); color: var(--tusz2); }
+.t-arg + .t-arg { border-top: var(--linia); }
+.t-dowod { border-top: 0; }
+.t-spor__odp { border-left: 2px solid var(--linia-k); }
+
+/* przypisy na marginesie (pożyczone z v2-B „Raport”): liczba w tekście ma indeks, nota stoi na marginesie */
+.t-arg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(11rem, 15rem); column-gap: var(--gutter); grid-auto-flow: row dense; }
+.t-arg > * { grid-column: 1; }
+.t-arg > .t-przypis { grid-column: 2; grid-row: 2 / span 4; align-self: start; }
+.t-przypis { font-size: var(--t-xs); line-height: 1.5; color: var(--tusz2); border-top: 2px solid var(--czerw); padding-top: 0.6rem; margin-top: 0.4rem; display: grid; grid-template-columns: 1.4rem 1fr; }
+.t-przypis p { margin: 0; }
+.t-przypis a { color: inherit; word-break: break-word; }
+.t-przypis__nr, .t-odn a { font: 700 var(--t-xs)/1 var(--f-text); color: var(--czerw); }
+.t-odn { margin-left: 2px; }
+.t-odn a { text-decoration: none; padding: 0 2px; }
+.t-przypis:target { color: var(--tusz); }
+@media (max-width: 1100px) {
+  .t-arg { grid-template-columns: minmax(0, 1fr); }
+  .t-arg > .t-przypis { grid-column: 1; grid-row: auto; margin: var(--s-2) 0 0; max-width: 64ch; }
+}
+
+/* tabela wartości 79/25 gr: karta zamiast ramki z grubymi liniami */
+.t-wartosc { border: 1px solid var(--linia-k); border-radius: var(--r-duzy); background: var(--karta); padding: var(--s-3); box-shadow: 0 30px 50px -36px var(--cien); }
+.t-wartosc__tytul { border-bottom: 2px solid var(--tusz); }
+.t-wartosc__na { border-bottom: var(--linia); }
+.t-wartosc__w:last-child { border-bottom: 0; }
+.t-wartosc__w dd { font-weight: 750; font-variation-settings: "opsz" 96, "wdth" 90; font-size: clamp(4rem, 1rem + 6vw, 8rem); }
+.t-wartosc__w::before { background: var(--tusz); border-radius: 99px; }
+.t-wartosc__w--79::before { background: var(--czerw); }
+.t-wartosc__w::after { border-radius: 99px; border-color: var(--linia-k); }
+.t-sklad__etykieta, .t-prasa { border-width: 1px; }
+
+/* manifest: front bez pełnego bloku koloru; plakietki jako ciche pigułki */
+.t-front, .t-front__biel, .t-front__czerw { --f-biel: var(--bg); --f-czerw: var(--tusz); }
+.t-front { border-bottom: 0; }
+.t-front__biel, .t-front__czerw { --papier: var(--bg); --tusz: var(--tusz); background: var(--bg); color: var(--tusz); --linia: 1px solid var(--linia-k); --linia-gruba: 2px solid var(--tusz); --ramka: 1px solid var(--linia-k); }
+.t-front__czerw { background: var(--pow); --papier: var(--pow); }
+.t-front h1 { font-size: clamp(3.2rem, 1rem + 7vw, 7.5rem); line-height: 0.92; font-weight: 750; font-variation-settings: "opsz" 96, "wdth" 92; }
+.t-front__plakietki li { border: 1px solid var(--linia-k); background: var(--karta); border-radius: 99px; font: 700 var(--t-s)/1 var(--f-text); letter-spacing: 0; text-transform: none; padding: 0.6rem 1rem; }
+.t-front__plakietki li::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--czerw); margin-right: 0.5rem; vertical-align: 0.1em; }
+.t-front__odwroc { font-size: var(--t-l); }
+@media (max-width: 760px) { .t-front h1 { font-size: clamp(3rem, 14vw, 4.6rem); } }
+.t-kod__reszta { letter-spacing: 0.05em; }

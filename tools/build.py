@@ -11,7 +11,7 @@ import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DIST = os.path.join(ROOT, 'dist')
-SKIP_DIRS = {'_brief', '_research', 'dist', 'tools', '.git', '.github', '.claude', 'node_modules', '__pycache__'}
+SKIP_DIRS = {'_brief', '_research', '_proto', '_gate', 'dist', 'tools', '.git', '.github', '.claude', 'node_modules', '__pycache__'}
 SKIP_FILES = {'.gitignore', 'Thumbs.db', 'desktop.ini', '.DS_Store'}
 SKIP_EXT = {'.md', '.py', '.ps1', '.log', '.bak', '.tmp'}
 
@@ -39,7 +39,7 @@ def main():
             t = open(p, encoding='utf-8').read()
             for m in re.finditer(r'(?:href|src|action|data-thanks)="(/[^/"][^"]*)"|url\((/[^/)][^)]*)\)', t):
                 bledy.append('%s: ścieżka absolutna %s' % (os.path.relpath(p, DIST), m.group(1) or m.group(2)))
-            if '_brief/' in t and f.endswith('.html'):
+            if '_brief/' in t and f.endswith('.html') and not os.path.relpath(p, DIST).startswith('propozycje'):
                 bledy.append('%s: odwołanie do _brief/' % os.path.relpath(p, DIST))
     print('dist/: %d plików' % n)
     if bledy:

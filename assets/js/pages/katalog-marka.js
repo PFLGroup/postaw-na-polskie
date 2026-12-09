@@ -51,9 +51,9 @@
     var h1 = document.getElementById('firma-h1');
 
     function nieznana() {
-      h1.textContent = 'Nie ma takiej etykiety';
+      h1.textContent = 'Nie ma takiej firmy';
       document.getElementById('okruch-nazwa').textContent = 'Nie znaleziono';
-      document.title = 'Nie ma takiej etykiety · Postaw na Polskie';
+      document.title = 'Nie ma takiej firmy | Postaw na Polskie';
       brak.hidden = false;
     }
 
@@ -66,10 +66,10 @@
 
         h1.textContent = m.nazwa;
         document.getElementById('okruch-nazwa').textContent = m.nazwa;
-        document.title = m.nazwa + ' · Polska półka · Postaw na Polskie';
+        document.title = m.nazwa + ' | Polska półka | Postaw na Polskie';
         var miejsce = [m.miasto, m.wojewodztwo].filter(Boolean).join(', ');
         document.getElementById('firma-linia').textContent =
-          [m.kategoria, miejsce].filter(Boolean).join(' · ');
+          [m.kategoria, miejsce].filter(Boolean).join(', ');
         document.getElementById('et-tytul').textContent = m.nazwa;
 
         var dl = document.getElementById('et-wiersze');

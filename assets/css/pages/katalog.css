@@ -234,3 +234,19 @@ button.cta { font-family: var(--f-text); }
 .pas-cta.pelny h2 { font-size: var(--t-2xl); line-height: 0.92; }
 .pas-cta.pelny + * { margin-top: 0; }
 @media (max-width: 760px) { .kat-hero__tekst h1 { font-size: var(--t-mega); } }
+
+/* ===================== v2-C „Tu się robi”: nadpisania ===================== */
+.spkt__pole, .krok__nr, .krok-wiersz__nr, .metr--duza dt .metr__nazwa, .naklejka__gora, .naklejka__spkt li { letter-spacing: 0; text-transform: none; }
+.filtr input[type=search]:focus-visible, .karta:focus-within { outline: 2.5px solid var(--czerw); }
+.metr { border-top: 2px solid var(--tusz); }
+/* „naklejka” bez stempla: spokojna karta na lnianym tle */
+.naklejka { background: var(--pow); color: var(--tusz); border: 1px solid var(--linia-k); outline: 0; transform: none; border-radius: var(--r-duzy); --na-tuszu: var(--tusz); }
+.naklejka__gora { border-bottom-color: var(--linia-k); color: var(--tusz2); }
+.naklejka__tyt { border-bottom: 2px solid var(--tusz); font-weight: 750; }
+.karta { border-radius: var(--r); }
+.kat-mapa { padding-bottom: var(--s-4); }
+.kat-mapa__glowa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gutter); align-items: end; margin-bottom: var(--s-3); }
+.kat-mapa__glowa h1 { font-size: var(--t-2xl); font-weight: 750; font-variation-settings: "opsz" 96, "wdth" 92; }
+.kat-mapa__glowa .lead { margin: 0; }
+.kat-mapa .mapa { grid-template-columns: minmax(0, 1fr) minmax(260px, 340px); max-width: 1180px; }
+@media (max-width: 860px) { .kat-mapa__glowa { grid-template-columns: minmax(0, 1fr); } }

@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ambasadorzy i partnerzy · Postaw na Polskie</title>
+<title>Ambasadorzy i partnerzy | Postaw na Polskie</title>
 <meta name="description" content="Twórcy, media, samorządy, organizacje i szkoły: pomóż pokazać polskie firmy tam, gdzie kampania jeszcze nie dotarła. Zgłoś partnerstwo.">
 <link rel="canonical" href="https://postawnapolskie.pl/dolacz/">
 <meta property="og:type" content="website">
@@ -14,22 +14,33 @@
 <meta property="og:image" content="https://postawnapolskie.pl/assets/img/og.png">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ac0311">
+<meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/poltawski-nowy-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/pages/formularze.css">
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/pages/formularze.js" defer></script>
+<script>try{var t=localStorage.getItem('pnp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="wrap">
-    <a class="znak" href="../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__kod" aria-hidden="true"></span>Postaw na Polskie</a>
+    <a class="znak" href="../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__pin" aria-hidden="true"></span>Postaw na Polskie</a>
+    <nav class="naglowek__nav" aria-label="Skróty">
+      <a href="../katalog/index.html">Mapa firm</a>
+      <a href="../dlaczego/index.html">Dowody</a>
+      <a href="../jak-rozpoznac/index.html">Jak rozpoznać</a>
+      <a href="../manifest/index.html">Manifest</a>
+      <a href="../dla-firm/index.html">Dla firm</a>
+    </nav>
     <div class="naglowek__akcje">
       <a class="cta" href="../deklaracja/index.html">Podpisz deklarację</a>
+      <button class="motyw" type="button" data-motyw aria-label="Przełącz motyw jasny lub ciemny"><span aria-hidden="true"></span></button>
       <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -40,10 +51,10 @@
     <nav aria-label="Główna">
       <ol>
         <li><a href="../index.html">Start</a></li>
-        <li><a href="../manifest/index.html">Manifest</a></li>
+        <li><a href="../katalog/index.html">Mapa firm z Polski</a></li>
         <li><a href="../dlaczego/index.html">Dlaczego to działa</a></li>
         <li><a href="../jak-rozpoznac/index.html">Jak rozpoznać polski produkt</a></li>
-        <li><a href="../katalog/index.html">Polskie marki</a></li>
+        <li><a href="../manifest/index.html">Manifest</a></li>
         <li><a href="../zglos-firme/index.html">Zgłoś firmę</a></li>
         <li><a href="../deklaracja/index.html">Podpisz deklarację</a></li>
         <li><a href="../dla-firm/index.html">Dla firm</a></li>
@@ -168,8 +179,8 @@
         <dl class="wiersze">
           <div class="wiersz"><dt>Nazwa</dt><dd>Postaw na Polskie</dd></div>
           <div class="wiersz"><dt>Rodzaj</dt><dd>Kampania społeczna</dd></div>
-          <div class="wiersz"><dt>Organizator</dt><dd>[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</dd></div>
-          <div class="wiersz"><dt>Kontakt</dt><dd>[WYPEŁNIA KLIENT: e-mail]</dd></div>
+          <div class="wiersz"><dt>Organizator</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</span></dd></div>
+          <div class="wiersz"><dt>Kontakt</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: e-mail]</span></dd></div>
         </dl>
       </div>
       <nav aria-label="Kampania">
@@ -177,8 +188,9 @@
         <ul>
           <li><a href="../manifest/index.html">Manifest</a></li>
           <li><a href="../dlaczego/index.html">Dowody</a></li>
-          <li><a href="../katalog/index.html">Katalog</a></li>
+          <li><a href="../katalog/index.html">Mapa firm</a></li>
           <li><a href="../zasady-katalogu/index.html">Zasady katalogu</a></li>
+          <li><a href="../zglos-firme/index.html">Zgłoś firmę</a></li>
           <li><a href="../dla-firm/index.html">Dla firm</a></li>
           <li><a href="../media/index.html">Media</a></li>
           <li><a href="../kontakt/index.html">Kontakt</a></li>
@@ -191,11 +203,13 @@
           <li><a href="../prywatnosc/index.html">Prywatność i cookies</a></li>
           <li><a href="../dostepnosc/index.html">Dostępność</a></li>
         </ul>
-        <div class="kod-kreskowy" role="img" aria-label="Ozdobny kod kreskowy"></div>
       </nav>
     </div>
-    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. [WYPEŁNIA KLIENT: potwierdzić]</p>
-    <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: potwierdzić]</span></p>
+    <div class="stopka__dol">
+      <p class="stopka__zdjecia">Zdjęcia: Wikimedia Commons, licencje CC0 i CC BY (autor i licencja w podpisie każdego zdjęcia). Mapa: Natural Earth, domena publiczna.</p>
+      <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    </div>
   </div>
 </footer>
 </body>

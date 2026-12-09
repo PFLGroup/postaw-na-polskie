@@ -1,5 +1,5 @@
 /* Postaw na Polskie — wspólny skrypt wszystkich stron.
-   protect() (procedura PFL), menu, rok w stopce, sierotki, formularze statyczne.
+   protect() (procedura PFL), menu, motyw jasny/ciemny, rok w stopce, sierotki, formularze statyczne.
    Skrypty podstron → assets/js/pages/<strona>.js (ładowane osobno, defer). */
 (function () {
   'use strict';
@@ -63,10 +63,37 @@
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
     // aria-current wg ścieżki
     var here = location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
-    dlg.querySelectorAll('a[href]').forEach(function (a) {
+    document.querySelectorAll('#menu a[href], .naglowek__nav a[href]').forEach(function (a) {
       var p = new URL(a.href, location.href).pathname.replace(/index\.html$/, '').replace(/\/$/, '');
       if (p === here) a.setAttribute('aria-current', 'page');
     });
+  }
+
+  // Motyw jasny/ciemny: przełącznik zapamiętany w localStorage (stan początkowy ustawia skrypt w <head>).
+  function motyw() {
+    var root = document.documentElement;
+    document.querySelectorAll('[data-motyw]').forEach(function (b) {
+      var opis = function () {
+        var ciemny = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        b.setAttribute('aria-pressed', ciemny ? 'true' : 'false');
+      };
+      opis();
+      b.addEventListener('click', function () {
+        var ciemny = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        root.dataset.theme = ciemny ? 'light' : 'dark';
+        try { localStorage.setItem('pnp-theme', root.dataset.theme); } catch (e) {}
+        opis();
+      });
+    });
+  }
+
+  // Linia pod nagłówkiem dopiero po przewinięciu.
+  function naglowek() {
+    var h = document.querySelector('.naglowek');
+    if (!h) return;
+    var f = function () { h.classList.toggle('przewiniety', window.scrollY > 8); };
+    f();
+    window.addEventListener('scroll', f, { passive: true });
   }
 
   // Formularze statyczne: walidacja natywna + przejście do strony podziękowania.
@@ -97,6 +124,8 @@
     if (y) y.textContent = new Date().getFullYear();
     sierotki(document.body);
     menu();
+    motyw();
+    naglowek();
     forms();
   });
 })();

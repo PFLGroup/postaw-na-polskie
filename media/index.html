@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dla mediów: pakiet prasowy · Postaw na Polskie</title>
+<title>Dla mediów: pakiet prasowy | Postaw na Polskie</title>
 <meta name="description" content="Kampania w trzech zdaniach, kluczowe liczby ze źródłami, kontakt prasowy, logo i gotowe teksty postów do udostępnienia.">
 <link rel="canonical" href="https://postawnapolskie.pl/media/">
 <meta property="og:type" content="website">
@@ -14,22 +14,33 @@
 <meta property="og:image" content="https://postawnapolskie.pl/assets/img/og.png">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ac0311">
+<meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="../assets/fonts/poltawski-nowy-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/atkinson-hyperlegible-next-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/css/fonts.css">
 <link rel="stylesheet" href="../assets/css/base.css">
 <link rel="stylesheet" href="../assets/css/pages/tresci.css">
 <script src="../assets/js/main.js" defer></script>
 <script src="../assets/js/pages/media.js" defer></script>
+<script>try{var t=localStorage.getItem('pnp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="wrap">
-    <a class="znak" href="../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__kod" aria-hidden="true"></span>Postaw na Polskie</a>
+    <a class="znak" href="../index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__pin" aria-hidden="true"></span>Postaw na Polskie</a>
+    <nav class="naglowek__nav" aria-label="Skróty">
+      <a href="../katalog/index.html">Mapa firm</a>
+      <a href="../dlaczego/index.html">Dowody</a>
+      <a href="../jak-rozpoznac/index.html">Jak rozpoznać</a>
+      <a href="../manifest/index.html">Manifest</a>
+      <a href="../dla-firm/index.html">Dla firm</a>
+    </nav>
     <div class="naglowek__akcje">
       <a class="cta" href="../deklaracja/index.html">Podpisz deklarację</a>
+      <button class="motyw" type="button" data-motyw aria-label="Przełącz motyw jasny lub ciemny"><span aria-hidden="true"></span></button>
       <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -40,10 +51,10 @@
     <nav aria-label="Główna">
       <ol>
         <li><a href="../index.html">Start</a></li>
-        <li><a href="../manifest/index.html">Manifest</a></li>
+        <li><a href="../katalog/index.html">Mapa firm z Polski</a></li>
         <li><a href="../dlaczego/index.html">Dlaczego to działa</a></li>
         <li><a href="../jak-rozpoznac/index.html">Jak rozpoznać polski produkt</a></li>
-        <li><a href="../katalog/index.html">Polskie marki</a></li>
+        <li><a href="../manifest/index.html">Manifest</a></li>
         <li><a href="../zglos-firme/index.html">Zgłoś firmę</a></li>
         <li><a href="../deklaracja/index.html">Podpisz deklarację</a></li>
         <li><a href="../dla-firm/index.html">Dla firm</a></li>
@@ -82,7 +93,6 @@
   <div class="wrap">
     <div class="t-media-start">
       <div>
-        <p class="poz">Poz. 01</p>
         <h2 id="trzy-h" class="h-xl t-h2">Kampania w trzech zdaniach</h2>
         <div class="t-trzy">
           <p>Postaw na Polskie to kampania społeczna o patriotyzmie gospodarczym.</p>
@@ -97,14 +107,12 @@
         <p class="h-l">Liczba 79 / 25 w pełnym brzmieniu</p>
         <p>Z 1&nbsp;zł wydanej na produkt polskiej firmy wyprodukowany w Polsce w kraju zostaje 79&nbsp;gr. Przy produkcie zagranicznej firmy wyprodukowanym za granicą: 25&nbsp;gr. Grant Thornton, dane z 2019&nbsp;r.</p>
       </div>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="sekcja" aria-labelledby="liczby-h">
   <div class="wrap">
-    <p class="poz">Poz. 02</p>
     <h2 id="liczby-h" class="h-xl t-h2">Kluczowe liczby ze źródłami</h2>
     <p class="t-wstep">Możesz je cytować. Prosimy o podanie źródła pierwotnego, nie naszej strony. Pełne omówienie z kontrargumentami: <a href="../dlaczego/index.html">Dowody</a>.</p>
     <table class="tabela tabela--stos t-wartosci">
@@ -131,7 +139,6 @@
   <div class="wrap">
     <div class="t-dwa t-dwa--szerokie">
       <div>
-        <p class="poz">Poz. 03</p>
         <h2 id="pobierz-h" class="h-xl t-h2">Logo, grafiki, dane</h2>
         <!-- DO PRZYGOTOWANIA: pakiet prasowy PDF, logo SVG/PNG (pozytyw i negatyw), grafiki social, ściągawka PDF. Gdy pliki będą gotowe, zamienić listę na linki do pobrania. -->
         <ul class="t-lista t-lista--pliki">
@@ -142,7 +149,6 @@
         <p class="maly">Materiały możesz wykorzystać w publikacjach o kampanii. Logo firm z katalogu nie jest częścią pakietu: o zgodę pytaj firmy bezpośrednio.</p>
       </div>
       <div>
-        <p class="poz">Poz. 04</p>
         <h2 class="h-xl t-h2">Kontakt prasowy</h2>
         <p>Jedna osoba, która odbierze telefon. Nie formularz.</p>
         <p class="do-uzupelnienia">[WYPEŁNIA KLIENT: rzecznik, telefon, e-mail]</p>
@@ -153,13 +159,12 @@
 
 <section class="sekcja" id="posty" aria-labelledby="posty-h">
   <div class="wrap">
-    <p class="poz">Poz. 05</p>
     <h2 id="posty-h" class="h-xl t-h2">Gotowe teksty postów</h2>
     <p class="t-wstep">Skopiuj, wklej, opublikuj. Linki mają parametry UTM, dzięki którym wiemy, który kanał działa. Tekst w nawiasach kwadratowych uzupełnij sam.</p>
     <!-- DO WERYFIKACJI: czy hashtag #PostawNaPolskie nie jest już używany przy treściach, z którymi kampania nie chce się łączyć -->
     <div class="t-posty">
       <div class="t-post">
-        <label class="t-post__kanal" for="post-fb">Facebook · po podpisaniu deklaracji</label>
+        <label class="t-post__kanal" for="post-fb">Facebook: po podpisaniu deklaracji</label>
         <textarea id="post-fb" readonly rows="8">Podpisałem(-am) deklarację „Stawiam na polskie”.
 Nie chodzi o bojkot. Chodzi o to, że kiedy mam wybór, sprawdzam, czy kupuję od firmy z Polski. Bo wtedy tu zostaje pensja, podatek i zysk.
 Dołączysz? https://postawnapolskie.pl/deklaracja/?utm_source=facebook&amp;utm_medium=social&amp;utm_campaign=postaw-na-polskie
@@ -167,7 +172,7 @@ Dołączysz? https://postawnapolskie.pl/deklaracja/?utm_source=facebook&amp;utm_
         <div class="t-post__akcje"><button class="t-kopiuj" type="button" data-kopiuj="post-fb" hidden>Kopiuj</button><span class="t-post__status" data-kopiuj-status aria-live="polite"></span></div>
       </div>
       <div class="t-post">
-        <label class="t-post__kanal" for="post-ig">Instagram · karuzela do testu etykiety (5 slajdów)</label>
+        <label class="t-post__kanal" for="post-ig">Instagram: karuzela do testu etykiety (5 slajdów)</label>
         <textarea id="post-ig" readonly rows="10">Slajd 1: „590 = polski produkt?”
 Slajd 2: „Nie. To kod nadany przez GS1 Polska. Nic nie mówi o miejscu produkcji ani właścicielu.”
 Slajd 3: „»Pakowano w Polsce« to nie »Wyprodukowano w Polsce«.”
@@ -179,18 +184,18 @@ Opis: Ile z tego wiedziałeś(-aś)? Zrób cały test na postawnapolskie.pl (lin
         <div class="t-post__akcje"><button class="t-kopiuj" type="button" data-kopiuj="post-ig" hidden>Kopiuj</button><span class="t-post__status" data-kopiuj-status aria-live="polite"></span></div>
       </div>
       <div class="t-post">
-        <label class="t-post__kanal" for="post-x1">X · kod 590</label>
+        <label class="t-post__kanal" for="post-x1">X: kod 590</label>
         <textarea id="post-x1" readonly rows="5">Kod 590 nie oznacza polskiego produktu. Oznacza kod nadany przez GS1 Polska.
 5 pytań, które warto znać przed zakupami: https://postawnapolskie.pl/jak-rozpoznac/?utm_source=x&amp;utm_medium=social&amp;utm_campaign=postaw-na-polskie #PostawNaPolskie</textarea>
         <div class="t-post__akcje"><button class="t-kopiuj" type="button" data-kopiuj="post-x1" hidden>Kopiuj</button><span class="t-post__status" data-kopiuj-status aria-live="polite"></span></div>
       </div>
       <div class="t-post">
-        <label class="t-post__kanal" for="post-x2">X · hasło kampanii</label>
+        <label class="t-post__kanal" for="post-x2">X: hasło kampanii</label>
         <textarea id="post-x2" readonly rows="5">Kupujesz tu. Zostaje tu. Zobacz, dlaczego to się opłaca: https://postawnapolskie.pl/dlaczego/?utm_source=x&amp;utm_medium=social&amp;utm_campaign=postaw-na-polskie #PostawNaPolskie</textarea>
         <div class="t-post__akcje"><button class="t-kopiuj" type="button" data-kopiuj="post-x2" hidden>Kopiuj</button><span class="t-post__status" data-kopiuj-status aria-live="polite"></span></div>
       </div>
       <div class="t-post">
-        <label class="t-post__kanal" for="post-li1">LinkedIn · ekspert lub ambasador</label>
+        <label class="t-post__kanal" for="post-li1">LinkedIn: ekspert lub ambasador</label>
         <textarea id="post-li1" readonly rows="9">Patriotyzm gospodarczy ma złą prasę, bo często brzmi jak hasło przeciw komuś.
 Kampania Postaw na Polskie robi to inaczej: polską firmę definiuje adres (siedziba, produkcja, podatki, rezydencja kapitału), a nie pochodzenie właścicieli. I nie wzywa do bojkotu, tylko do sprawdzania, gdy masz wybór.
 Dowody ze źródłami: https://postawnapolskie.pl/dlaczego/?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=postaw-na-polskie
@@ -198,7 +203,7 @@ Dowody ze źródłami: https://postawnapolskie.pl/dlaczego/?utm_source=linkedin&
         <div class="t-post__akcje"><button class="t-kopiuj" type="button" data-kopiuj="post-li1" hidden>Kopiuj</button><span class="t-post__status" data-kopiuj-status aria-live="polite"></span></div>
       </div>
       <div class="t-post">
-        <label class="t-post__kanal" for="post-li2">LinkedIn · firma po zgłoszeniu do katalogu (szablon)</label>
+        <label class="t-post__kanal" for="post-li2">LinkedIn: firma po zgłoszeniu do katalogu (szablon)</label>
         <textarea id="post-li2" readonly rows="9">Zgłosiliśmy [nazwa firmy] do katalogu kampanii Postaw na Polskie.
 Produkujemy w [miasto] od [rok]. Zatrudniamy tu [liczba] osób i tu płacimy podatki. Katalog sprawdza to w rejestrach publicznych, nie wierzy na słowo. To nam się podoba.
 Jeśli Twoja firma też robi to w Polsce, zgłoszenie jest bezpłatne: https://postawnapolskie.pl/zglos-firme/?utm_source=linkedin&amp;utm_medium=social&amp;utm_campaign=postaw-na-polskie
@@ -229,8 +234,8 @@ Jeśli Twoja firma też robi to w Polsce, zgłoszenie jest bezpłatne: https://p
         <dl class="wiersze">
           <div class="wiersz"><dt>Nazwa</dt><dd>Postaw na Polskie</dd></div>
           <div class="wiersz"><dt>Rodzaj</dt><dd>Kampania społeczna</dd></div>
-          <div class="wiersz"><dt>Organizator</dt><dd>[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</dd></div>
-          <div class="wiersz"><dt>Kontakt</dt><dd>[WYPEŁNIA KLIENT: e-mail]</dd></div>
+          <div class="wiersz"><dt>Organizator</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</span></dd></div>
+          <div class="wiersz"><dt>Kontakt</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: e-mail]</span></dd></div>
         </dl>
       </div>
       <nav aria-label="Kampania">
@@ -238,8 +243,9 @@ Jeśli Twoja firma też robi to w Polsce, zgłoszenie jest bezpłatne: https://p
         <ul>
           <li><a href="../manifest/index.html">Manifest</a></li>
           <li><a href="../dlaczego/index.html">Dowody</a></li>
-          <li><a href="../katalog/index.html">Katalog</a></li>
+          <li><a href="../katalog/index.html">Mapa firm</a></li>
           <li><a href="../zasady-katalogu/index.html">Zasady katalogu</a></li>
+          <li><a href="../zglos-firme/index.html">Zgłoś firmę</a></li>
           <li><a href="../dla-firm/index.html">Dla firm</a></li>
           <li><a href="../media/index.html">Media</a></li>
           <li><a href="../kontakt/index.html">Kontakt</a></li>
@@ -252,11 +258,13 @@ Jeśli Twoja firma też robi to w Polsce, zgłoszenie jest bezpłatne: https://p
           <li><a href="../prywatnosc/index.html">Prywatność i cookies</a></li>
           <li><a href="../dostepnosc/index.html">Dostępność</a></li>
         </ul>
-        <div class="kod-kreskowy" role="img" aria-label="Ozdobny kod kreskowy"></div>
       </nav>
     </div>
-    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. [WYPEŁNIA KLIENT: potwierdzić]</p>
-    <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: potwierdzić]</span></p>
+    <div class="stopka__dol">
+      <p class="stopka__zdjecia">Zdjęcia: Wikimedia Commons, licencje CC0 i CC BY (autor i licencja w podpisie każdego zdjęcia). Mapa: Natural Earth, domena publiczna.</p>
+      <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    </div>
   </div>
 </footer>
 </body>

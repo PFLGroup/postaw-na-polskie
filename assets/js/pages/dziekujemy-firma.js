@@ -25,7 +25,7 @@
   set('[data-typ-poz]', t.poz);
   set('[data-typ-h1]', t.h1);
   set('[data-typ-lead]', t.lead);
-  document.title = t.h1.replace(/\.$/, '') + ' · Postaw na Polskie';
+  document.title = t.h1.replace(/\.$/, '') + ' | Postaw na Polskie';
   var dl = q('[data-typ-stan]');
   if (dl) {
     dl.textContent = '';

@@ -1,0 +1,4 @@
+Bricolage Grotesque, (c) The Bricolage Grotesque Project Authors (Mathieu Triay), SIL Open Font License 1.1, https://github.com/ateliertriay/bricolage
+Atkinson Hyperlegible Next, (c) Braille Institute of America, SIL Open Font License 1.1, https://www.brailleinstitute.org/freefont/
+Tekst licencji: https://openfontlicense.org/open-font-license-official-text/
+Pliki woff2: podzbiory latin i latin-ext (Google Fonts).

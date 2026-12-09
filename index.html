@@ -1,28 +1,31 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Niech zostanie tutaj · Postaw na Polskie</title>
-<meta name="description" content="Kampania społeczna. Policz, ile z Twoich zakupów może zostać w Polsce, naucz się czytać etykietę i znajdź firmy z Polski.">
+<title>Niech zostanie tutaj | Postaw na Polskie</title>
+<meta name="description" content="Kampania społeczna. Policz, ile z Twoich zakupów może zostać w Polsce, sprawdź, kto stoi za produktem, i znajdź na mapie firmy z Polski.">
 <link rel="canonical" href="https://postawnapolskie.pl/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Postaw na Polskie">
 <meta property="og:title" content="Niech zostanie tutaj">
-<meta property="og:description" content="Kampania społeczna. Policz, ile z Twoich zakupów może zostać w Polsce, naucz się czytać etykietę i znajdź firmy z Polski.">
+<meta property="og:description" content="Kampania społeczna. Policz, ile z Twoich zakupów może zostać w Polsce, sprawdź, kto stoi za produktem, i znajdź na mapie firmy z Polski.">
 <meta property="og:url" content="https://postawnapolskie.pl/">
 <meta property="og:image" content="https://postawnapolskie.pl/assets/img/og.png">
 <meta property="og:locale" content="pl_PL">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ac0311">
+<meta name="theme-color" content="#fcfbf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141816" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preload" href="assets/fonts/poltawski-nowy-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-next-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/fonts.css">
 <link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/mapa.css">
 <link rel="stylesheet" href="assets/css/pages/home.css">
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/mapa.js" defer></script>
 <script src="assets/js/pages/home.js" defer></script>
-<script src="assets/js/pages/etykieta-png.js" defer></script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,14 +50,23 @@
   ]
 }
 </script>
+<script>try{var t=localStorage.getItem('pnp-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body class="home">
+<body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
 <header class="naglowek">
   <div class="wrap">
-    <a class="znak" href="index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__kod" aria-hidden="true"></span>Postaw na Polskie</a>
+    <a class="znak" href="index.html" aria-label="Postaw na Polskie, strona główna"><span class="znak__pin" aria-hidden="true"></span>Postaw na Polskie</a>
+    <nav class="naglowek__nav" aria-label="Skróty">
+      <a href="katalog/index.html">Mapa firm</a>
+      <a href="dlaczego/index.html">Dowody</a>
+      <a href="jak-rozpoznac/index.html">Jak rozpoznać</a>
+      <a href="manifest/index.html">Manifest</a>
+      <a href="dla-firm/index.html">Dla firm</a>
+    </nav>
     <div class="naglowek__akcje">
       <a class="cta" href="deklaracja/index.html">Podpisz deklarację</a>
+      <button class="motyw" type="button" data-motyw aria-label="Przełącz motyw jasny lub ciemny"><span aria-hidden="true"></span></button>
       <button class="menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-expanded="false" aria-controls="menu">Menu</button>
     </div>
   </div>
@@ -65,10 +77,10 @@
     <nav aria-label="Główna">
       <ol>
         <li><a href="index.html">Start</a></li>
-        <li><a href="manifest/index.html">Manifest</a></li>
+        <li><a href="katalog/index.html">Mapa firm z Polski</a></li>
         <li><a href="dlaczego/index.html">Dlaczego to działa</a></li>
         <li><a href="jak-rozpoznac/index.html">Jak rozpoznać polski produkt</a></li>
-        <li><a href="katalog/index.html">Polskie marki</a></li>
+        <li><a href="manifest/index.html">Manifest</a></li>
         <li><a href="zglos-firme/index.html">Zgłoś firmę</a></li>
         <li><a href="deklaracja/index.html">Podpisz deklarację</a></li>
         <li><a href="dla-firm/index.html">Dla firm</a></li>
@@ -82,344 +94,230 @@
 
 <main id="tresc">
 
-  <!-- ===== POZ. 01 · OTWARCIE: „Odwróć opakowanie” ===== -->
-  <section class="hero" aria-labelledby="h1">
-    <div class="wrap hero__siatka">
-      <div class="etykieta hero__etykieta">
-        <p class="poz">Poz. 01</p>
-        <h1 id="h1" class="mega hero__h1"><span class="hero__w">Postaw</span> <span class="hero__w">na</span> <span class="hero__w">Polskie.</span> <span class="hero__pas">Niech zostanie tutaj.</span></h1>
-        <dl class="wiersze hero__wiersze">
-          <div class="wiersz"><dt>Skład</dt><dd>praca, podatki i zysk z Polski</dd></div>
-          <div class="wiersz"><dt>Producent</dt><dd>firma z Polski, sprawdzona w rejestrach</dd></div>
-          <div class="wiersz"><dt>Kupujący</dt><dd><span class="luka" aria-hidden="true"></span><span class="sr-only">puste miejsce na Ciebie</span></dd></div>
-        </dl>
-        <p class="lead">Każdy paragon to decyzja o tym, gdzie trafią Twoje pieniądze. Kiedy kupujesz od firmy z Polski, zostaje tu więcej: pensje, podatki, zysk, który wraca do inwestycji. Nie trzeba przepłacać. Wystarczy sprawdzić.</p>
-        <div class="hero__akcje">
-          <a class="cta" href="#poz-02">Sprawdź, ile zostaje</a>
-          <a class="link-dalej" href="deklaracja/index.html">Albo od razu podpisz deklarację</a>
-        </div>
-        <p class="maly hero__mikro">Kampania społeczna. Bez polityki, bez bojkotów. <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: „Organizator: …”]</span></p>
-      </div>
-
-      <figure class="hero__produkt">
-        <svg class="tyl" viewBox="0 0 640 700" role="img" aria-labelledby="tyl-t tyl-d">
-          <title id="tyl-t">Tył opakowania: gdzie szukać prawdy o produkcie</title>
-          <desc id="tyl-d">Rysunek tylnej ścianki opakowania z odnośnikami: miejsce produkcji, nazwa i adres producenta, kod kreskowy (prefiks 590 nie oznacza polskiej firmy) i pusty wiersz „Kupujący”, w który wpisujesz się Ty.</desc>
-          <rect class="tyl__k" x="17" y="17" width="300" height="666"/>
-          <path class="tyl__k" d="M17 54h300"/>
-          <text class="tyl__napis" x="40" y="92">SKŁAD:</text>
-          <path class="tyl__t" d="M40 106h250v5H40zM40 122h232v5H40zM40 138h246v5H40zM40 154h150v5H40z"/>
-          <text class="tyl__napis" x="40" y="198">Wyprodukowano w:</text>
-          <path class="tyl__t" d="M40 210h130v5H40z"/>
-          <text class="tyl__napis" x="40" y="252">Producent:</text>
-          <path class="tyl__t" d="M40 264h220v5H40zM40 280h180v5H40z"/>
-          <rect class="tyl__k" x="40" y="314" width="254" height="138"/>
-          <path class="tyl__gruba" d="M40 340h254"/>
-          <path class="tyl__k" d="M40 376h254M40 404h254M40 428h254"/>
-          <path class="tyl__t" d="M52 356h96v4H52zM52 388h112v4H52zM52 414h84v4H52zM52 438h100v4H52zM226 356h56v4h-56zM236 388h46v4h-46zM230 414h52v4h-52zM240 438h42v4h-42z"/>
-          <g class="tyl__kod">
-            <rect x="46" y="480" width="4" height="62"/><rect x="54" y="480" width="2" height="62"/><rect x="60" y="480" width="6" height="62"/><rect x="70" y="480" width="2" height="62"/><rect x="76" y="480" width="4" height="62"/><rect x="84" y="480" width="2" height="62"/><rect x="90" y="480" width="6" height="62"/><rect x="100" y="480" width="4" height="62"/><rect x="108" y="480" width="2" height="62"/><rect x="114" y="480" width="4" height="62"/><rect x="122" y="480" width="2" height="62"/><rect x="128" y="480" width="6" height="62"/><rect x="138" y="480" width="2" height="62"/><rect x="144" y="480" width="4" height="62"/><rect x="152" y="480" width="2" height="62"/><rect x="158" y="480" width="6" height="62"/>
-          </g>
-          <text class="tyl__cyfry" x="46" y="566">5 90 …</text>
-          <text class="tyl__napis" x="40" y="636">Kupujący:</text>
-          <path class="tyl__k" d="M128 640h166"/>
-          <!-- odnośniki -->
-          <g class="tyl__odn">
-            <circle cx="180" cy="212" r="6"/><path d="M186 212H352"/>
-            <circle cx="226" cy="282" r="6"/><path d="M232 282H352"/>
-            <circle cx="174" cy="511" r="6"/><path d="M180 511H352"/>
-            <circle cx="300" cy="640" r="6"/><path class="tyl__rys" d="M306 640H352"/>
-          </g>
-          <text class="tyl__etyk" x="364" y="204">Wyprodukowano w:<tspan x="364" dy="27">tu jest odpowiedź</tspan></text>
-          <text class="tyl__etyk" x="364" y="276">Producent:<tspan x="364" dy="27">nazwa i adres firmy</tspan></text>
-          <text class="tyl__etyk" x="364" y="503">Kod 590 ≠<tspan x="364" dy="27">polska firma</tspan></text>
-          <text class="tyl__etyk" x="364" y="606">Kupujący:</text>
-          <text class="tyl__ty" x="362" y="666">Ty.</text>
-        </svg>
-        <!-- ZDJĘCIE PRODUKTU: do dostarczenia przez firmę (prawdziwy produkt z katalogu, odwrócony tyłem, wycięty na białym, jeden miękki cień kontaktowy). Gdy będzie: <img> zamiast lub obok schematu. -->
-      </figure>
+<section class="hero" id="mapa" aria-labelledby="h1">
+  <div class="wrap hero__siatka">
+    <div class="hero__tekst">
+      <h1 id="h1" class="hero__h1">Postaw na Polskie. <span>Niech zostanie tutaj.</span></h1>
+      <p class="hero__lead">Każdy paragon to decyzja o tym, gdzie trafią Twoje pieniądze. Kiedy kupujesz od firmy z Polski, zostaje tu więcej: pensje, podatki i zysk, który wraca do inwestycji. Nie trzeba przepłacać. Wystarczy sprawdzić adres.</p>
+      <div class="hero__akcje"><a class="cta" href="#ile">Sprawdź, ile zostaje</a><a class="link-dalej" href="deklaracja/index.html">Albo od razu podpisz deklarację</a></div>
+      <p class="maly">Kampania społeczna. Bez polityki, bez bojkotów.</p>
     </div>
-  </section>
-
-  <!-- ===== RDZEŃ: przypięta etykieta + sekcje 02–07 ===== -->
-  <div class="wrap rdzen">
-    <aside class="etk-kolumna" aria-labelledby="etk-tytul">
-      <div class="etykieta etk" id="etk">
-        <h2 class="etykieta__tytul" id="etk-tytul">Twoja etykieta</h2>
-        <p class="maly etk__opis">Wypełnia się, kiedy czytasz. Wiersze prowadzą do sekcji.</p>
-        <ol class="wiersze etk__lista">
-          <li class="wiersz etk__w" data-etk-w="zostaje"><a class="etk__k" href="#poz-02">Zostaje w Polsce</a><span class="etk__v"><span id="etk-zostaje">ok. 1296 zł rocznie więcej*</span></span></li>
-          <li class="wiersz etk__w" data-etk-w="dowod"><a class="etk__k" href="#poz-03">Dowód</a><span class="etk__v"><span>MŚP to 46,6% PKB (PARP)</span></span></li>
-          <li class="wiersz etk__w" data-etk-w="sprawdz"><a class="etk__k" href="#poz-04">Jak sprawdzić</a><span class="etk__v"><span>producent i miejsce produkcji, nie kod 590</span></span></li>
-          <li class="wiersz etk__w" data-etk-w="kupic"><a class="etk__k" href="#poz-05">Gdzie kupić</a><span class="etk__v"><span>katalog firm z metryczką</span></span></li>
-          <li class="wiersz etk__w" data-etk-w="sklad"><a class="etk__k" href="#poz-06">Skład</a><span class="etk__v"><span>siedziba, praca i podatki w Polsce</span></span></li>
-          <li class="wiersz etk__w etk__w--kupujacy" data-etk-w="kupujacy"><label class="etk__k" for="kupujacy">Kupujący <span class="etk__pod">wpisz imię lub miasto</span></label><span class="etk__v"><input type="text" id="kupujacy" name="kupujacy" maxlength="28" autocomplete="given-name" spellcheck="false" aria-describedby="etk-prywatnie"></span></li>
-        </ol>
-        <p class="maly etk__gwiazdka">* szacunek dla przykładowych 2000 zł miesięcznie (Grant Thornton, dane z 2019 r.); policz swój w poz. 02.</p>
-        <p class="stempel" data-stempel>Sprawdzone · <span data-stempel-kto>przez Ciebie</span></p>
-        <button class="cta etk__png" type="button" data-etk-png hidden>Pobierz moją etykietę</button>
-        <p class="maly" id="etk-prywatnie">Plik powstaje w Twojej przeglądarce. Nic nie wysyłamy.</p>
-        <a class="link-dalej" href="deklaracja/index.html">Pełna deklaracja</a>
-      </div>
-    </aside>
-
-    <div class="rdzen__sekcje">
-
-      <!-- POZ. 02 · KALKULATOR -->
-      <section class="sekcja" id="poz-02" data-etk="zostaje" aria-labelledby="h-02">
-        <p class="poz">Poz. 02</p>
-        <h2 class="h-xl" id="h-02">Każdy paragon ma adres.</h2>
-        <p class="lead">Wpisz, ile wydajesz miesięcznie na zakupy. Pokażemy, w którą stronę mogą płynąć te pieniądze.</p>
-
-        <form class="kalk" id="kalk" hidden novalidate>
-          <div class="pole">
-            <label for="kwota">Miesięcznie na zakupy wydaję</label>
-            <div class="kalk__para">
-              <input type="range" id="kwota-s" min="200" max="10000" step="50" value="2000" aria-label="Kwota miesięczna, suwak" aria-controls="kwota">
-              <span class="kalk__pole"><input type="number" id="kwota" name="kwota" min="0" max="100000" step="10" value="2000" inputmode="numeric"> <span aria-hidden="true">zł</span></span>
-            </div>
-            <span class="pomoc">Przykładowo 2000 zł. To nie jest średnia krajowa, tylko punkt wyjścia. Wpisz swoją kwotę.</span>
-          </div>
-          <div class="pole">
-            <label for="udzial">Od firm z Polski kupuję mniej więcej</label>
-            <div class="kalk__para">
-              <input type="range" id="udzial" name="udzial" min="0" max="100" step="5" value="50">
-              <output class="kalk__proc" for="udzial" id="udzial-o">50%</output>
-            </div>
-            <span class="pomoc">To Twój szacunek. Nikt go nie sprawdza.</span>
-          </div>
-          <button class="cta" type="submit">Policz</button>
-
-          <div class="kalk__wynik" aria-live="polite">
-            <h3 class="h-l">Gdybyś przesunął(-ęła) <span data-w="pp">10</span> pkt proc. zakupów na polskie (<span data-w="x2">200 zł</span> miesięcznie), tak zmieni się Twój paragon.</h3>
-            <div class="kalk__kolumny">
-              <dl class="wiersze kalk__kol">
-                <div class="wiersz"><dt>Teraz</dt><dd><span data-w="teraz">1000 zł</span> mies. do firm z Polski</dd></div>
-              </dl>
-              <dl class="wiersze kalk__kol">
-                <div class="wiersz wiersz--mocny"><dt>Po zmianie</dt><dd class="wiersz__v"><span data-w="po">1200 zł</span> mies.</dd></div>
-              </dl>
-            </div>
-            <p class="kalk__linia">Do firm z Polski trafia dodatkowo <strong><span data-w="x">200 zł</span> miesięcznie, <span data-w="y">2400 zł</span> rocznie</strong>.</p>
-            <p class="kalk__linia">Z tego w Polsce zostaje dodatkowo około <strong data-w="z">1296 zł</strong> rocznie.</p>
-            <p class="zrodlo">Liczymy różnicę 79 gr i 25 gr z każdej przesuniętej złotówki (Grant Thornton, dane z 2019 r.).</p>
-            <p class="maly">To szacunek, nie wyliczenie księgowe. Pokazuje kierunek, nie dokładną kwotę. Założenia i źródła rozwiniesz poniżej.</p>
-          </div>
-        </form>
-
-        <noscript>
-          <table class="tabela kalk__tabela">
-            <caption>Przykłady: gdybyś przesunął(-ęła) 10 pkt proc. zakupów na polskie</caption>
-            <thead><tr><th scope="col">Miesięcznie na zakupy</th><th scope="col">Do firm z Polski dodatkowo</th><th scope="col">W Polsce zostaje dodatkowo ok.</th></tr></thead>
-            <tbody>
-              <tr><td class="liczba">1000 zł</td><td>100 zł mies., 1200 zł rocznie</td><td class="liczba">648 zł/rok</td></tr>
-              <tr><td class="liczba">2000 zł</td><td>200 zł mies., 2400 zł rocznie</td><td class="liczba">1296 zł/rok</td></tr>
-              <tr><td class="liczba">3500 zł</td><td>350 zł mies., 4200 zł rocznie</td><td class="liczba">2268 zł/rok</td></tr>
-            </tbody>
-          </table>
-        </noscript>
-
-        <details class="jak">
-          <summary>Jak liczymy?</summary>
-          <ol>
-            <li>Przesunięcie to 10 punktów procentowych Twojej miesięcznej kwoty, które zamiast do firmy zagranicznej trafiają do firmy z Polski. To czysta arytmetyka. Jeśli już kupujesz ponad 90% od firm z Polski, przesuwamy tylko resztę.</li>
-            <li>Z 1 zł wydanego na produkt polskiej firmy wytworzony w Polsce zostaje w kraju 79 gr. Przy produkcie firmy zagranicznej wytworzonym za granicą: 25 gr (Grant Thornton, dane z 2019 r.). Różnica to 54 gr z każdej przesuniętej złotówki. Tak liczymy „zostaje dodatkowo”.</li>
-            <li>To symulacja Grant Thornton z 2019 roku, a nie pomiar Twoich zakupów. Dotyczy dwóch skrajnych przypadków. Produkty wytworzone w Polsce przez firmy zagraniczne leżą pomiędzy.</li>
-            <li>Kwota 2000 zł jest przykładem. Nie twierdzimy, że to średnia.</li>
-          </ol>
-          <p class="zrodlo">Źródło: Grant Thornton, „Miliardy zostające w Polsce”, 8.10.2019, symulacja własna GT. <a href="https://grantthornton.pl/publikacja/dokad-trafiaja-pieniadze-ktore-wydajemy-w-sklepach/" target="_blank" rel="noopener">grantthornton.pl</a></p>
-        </details>
-
-        <div class="skala pelny">
-          <p class="skala__tekst">Gdyby 1% wydatków wszystkich Polaków przesunąć z produktów zagranicznych na polskie:</p>
-          <p class="skala__liczba">+6,6 mld zł <span>rocznie</span></p>
-          <p class="zrodlo">Grant Thornton, „Miliardy zostające w Polsce”, 2019 (baza: konsumpcja 2018 r., 1216,3 mld zł). <a href="https://grantthornton.pl/publikacja/dokad-trafiaja-pieniadze-ktore-wydajemy-w-sklepach/" target="_blank" rel="noopener">grantthornton.pl</a></p>
+    <div class="mapa">
+      <figure class="mapa__plotno">
+        <svg class="mapa__svg" viewBox="-20 -20 640 618" role="group" aria-labelledby="mapa-t">
+          <title id="mapa-t">Mapa Polski z kropek. Czerwone punkty to siedziby firm z polskim kapitałem. Wybierz punkt, aby zobaczyć metryczkę firmy.</title>
+<!-- MAPA:START -->
+<g class="mapa__piny"><g class="pin" data-id="adamed" data-x="398" data-y="240" tabindex="-1" role="button" aria-pressed="false" aria-label="Adamed, siedziba: Pieńków (gm. Czosnów)"><circle class="pin__hit" cx="397.8" cy="240.5" r="15"/><circle class="pin__halo" cx="397.8" cy="240.5" r="17"/><circle class="pin__k" cx="397.8" cy="240.5" r="6.5"/><text class="pin__n" x="397.8" y="225.5" text-anchor="middle">Adamed</text></g><g class="pin" data-id="amica" data-x="135" data-y="210" tabindex="-1" role="button" aria-pressed="false" aria-label="Amica, siedziba: Wronki"><circle class="pin__hit" cx="135.4" cy="209.6" r="15"/><circle class="pin__halo" cx="135.4" cy="209.6" r="17"/><circle class="pin__k" cx="135.4" cy="209.6" r="6.5"/><text class="pin__n" x="135.4" y="194.6" text-anchor="middle">Amica</text></g><g class="pin" data-id="ccc" data-x="117" data-y="327" tabindex="-1" role="button" aria-pressed="false" aria-label="CCC, siedziba: Polkowice"><circle class="pin__hit" cx="117.0" cy="326.7" r="15"/><circle class="pin__halo" cx="117.0" cy="326.7" r="17"/><circle class="pin__k" cx="117.0" cy="326.7" r="6.5"/><text class="pin__n" x="117.0" y="311.7" text-anchor="middle">CCC</text></g><g class="pin" data-id="dino" data-x="199" data-y="308" tabindex="-1" role="button" aria-pressed="false" aria-label="Dino, siedziba: Krotoszyn"><circle class="pin__hit" cx="199.0" cy="307.9" r="15"/><circle class="pin__halo" cx="199.0" cy="307.9" r="17"/><circle class="pin__k" cx="199.0" cy="307.9" r="6.5"/><text class="pin__n" x="199.0" y="292.9" text-anchor="middle">Dino</text></g><g class="pin" data-id="dr-irena-eris" data-x="415" data-y="271" tabindex="-1" role="button" aria-pressed="false" aria-label="Dr Irena Eris, siedziba: Piaseczno"><circle class="pin__hit" cx="414.7" cy="270.6" r="15"/><circle class="pin__halo" cx="414.7" cy="270.6" r="17"/><circle class="pin__k" cx="414.7" cy="270.6" r="6.5"/><text class="pin__n" x="414.7" y="255.6" text-anchor="middle">Dr Irena Eris</text></g><g class="pin" data-id="drutex" data-x="202" data-y="68" tabindex="-1" role="button" aria-pressed="false" aria-label="Drutex, siedziba: Bytów"><circle class="pin__hit" cx="202.3" cy="67.9" r="15"/><circle class="pin__halo" cx="202.3" cy="67.9" r="17"/><circle class="pin__k" cx="202.3" cy="67.9" r="6.5"/><text class="pin__n" x="202.3" y="52.9" text-anchor="middle">Drutex</text></g><g class="pin" data-id="fakro" data-x="395" data-y="499" tabindex="-1" role="button" aria-pressed="false" aria-label="Fakro, siedziba: Nowy Sącz"><circle class="pin__hit" cx="394.7" cy="499.0" r="15"/><circle class="pin__halo" cx="394.7" cy="499.0" r="17"/><circle class="pin__k" cx="394.7" cy="499.0" r="6.5"/><text class="pin__n" x="394.7" y="484.0" text-anchor="middle">Fakro</text></g><g class="pin" data-id="grycan" data-x="428" data-y="260" tabindex="-1" role="button" aria-pressed="false" aria-label="Grycan, siedziba: Majdan (gm. Wiązowna)"><circle class="pin__hit" cx="428.2" cy="260.1" r="15"/><circle class="pin__halo" cx="428.2" cy="260.1" r="17"/><circle class="pin__k" cx="428.2" cy="260.1" r="6.5"/><text class="pin__n" x="428.2" y="245.1" text-anchor="middle">Grycan</text></g><g class="pin" data-id="kgs" data-x="269" data-y="180" tabindex="-1" role="button" aria-pressed="false" aria-label="KGS, siedziba: Toruń"><circle class="pin__hit" cx="268.8" cy="180.1" r="15"/><circle class="pin__halo" cx="268.8" cy="180.1" r="17"/><circle class="pin__k" cx="268.8" cy="180.1" r="6.5"/><text class="pin__n" x="268.8" y="165.1" text-anchor="middle">KGS</text></g><g class="pin" data-id="lot" data-x="414" data-y="238" tabindex="-1" role="button" aria-pressed="false" aria-label="LOT, siedziba: Warszawa"><circle class="pin__hit" cx="413.9" cy="238.2" r="15"/><circle class="pin__halo" cx="413.9" cy="238.2" r="17"/><circle class="pin__k" cx="413.9" cy="238.2" r="6.5"/><text class="pin__n" x="413.9" y="223.2" text-anchor="middle">LOT</text></g><g class="pin" data-id="lpp" data-x="272" data-y="40" tabindex="-1" role="button" aria-pressed="false" aria-label="LPP, siedziba: Gdańsk"><circle class="pin__hit" cx="271.7" cy="40.3" r="15"/><circle class="pin__halo" cx="271.7" cy="40.3" r="17"/><circle class="pin__k" cx="271.7" cy="40.3" r="6.5"/><text class="pin__n" x="271.7" y="25.3" text-anchor="middle">LPP</text></g><g class="pin" data-id="maspex" data-x="323" data-y="484" tabindex="-1" role="button" aria-pressed="false" aria-label="Maspex, siedziba: Wadowice"><circle class="pin__hit" cx="322.6" cy="483.9" r="15"/><circle class="pin__halo" cx="322.6" cy="483.9" r="17"/><circle class="pin__k" cx="322.6" cy="483.9" r="6.5"/><text class="pin__n" x="322.6" y="468.9" text-anchor="middle">Maspex</text></g><g class="pin" data-id="mennica-polska" data-x="432" data-y="256" tabindex="-1" role="button" aria-pressed="false" aria-label="Mennica Polska, siedziba: Warszawa"><circle class="pin__hit" cx="431.9" cy="256.2" r="15"/><circle class="pin__halo" cx="431.9" cy="256.2" r="17"/><circle class="pin__k" cx="431.9" cy="256.2" r="6.5"/><text class="pin__n" x="431.9" y="241.2" text-anchor="middle">Mennica Polska</text></g><g class="pin" data-id="mlekovita" data-x="504" data-y="190" tabindex="-1" role="button" aria-pressed="false" aria-label="Mlekovita, siedziba: Wysokie Mazowieckie"><circle class="pin__hit" cx="504.4" cy="189.6" r="15"/><circle class="pin__halo" cx="504.4" cy="189.6" r="17"/><circle class="pin__k" cx="504.4" cy="189.6" r="6.5"/><text class="pin__n" x="492.4" y="195.6" text-anchor="end">Mlekovita</text></g><g class="pin" data-id="laciate-mlekpol" data-x="501" data-y="119" tabindex="-1" role="button" aria-pressed="false" aria-label="Mlekpol, siedziba: Grajewo"><circle class="pin__hit" cx="500.7" cy="118.6" r="15"/><circle class="pin__halo" cx="500.7" cy="118.6" r="17"/><circle class="pin__k" cx="500.7" cy="118.6" r="6.5"/><text class="pin__n" x="488.7" y="124.6" text-anchor="end">Mlekpol</text></g><g class="pin" data-id="mokate" data-x="282" data-y="500" tabindex="-1" role="button" aria-pressed="false" aria-label="Mokate, siedziba: Ustroń"><circle class="pin__hit" cx="281.6" cy="499.6" r="15"/><circle class="pin__halo" cx="281.6" cy="499.6" r="17"/><circle class="pin__k" cx="281.6" cy="499.6" r="6.5"/><text class="pin__n" x="281.6" y="484.6" text-anchor="middle">Mokate</text></g><g class="pin" data-id="newag" data-x="395" data-y="519" tabindex="-1" role="button" aria-pressed="false" aria-label="Newag, siedziba: Nowy Sącz"><circle class="pin__hit" cx="394.7" cy="519.0" r="15"/><circle class="pin__halo" cx="394.7" cy="519.0" r="17"/><circle class="pin__k" cx="394.7" cy="519.0" r="6.5"/><text class="pin__n" x="394.7" y="504.0" text-anchor="middle">Newag</text></g><g class="pin" data-id="orlen" data-x="335" data-y="225" tabindex="-1" role="button" aria-pressed="false" aria-label="Orlen, siedziba: Płock"><circle class="pin__hit" cx="335.4" cy="225.5" r="15"/><circle class="pin__halo" cx="335.4" cy="225.5" r="17"/><circle class="pin__k" cx="335.4" cy="225.5" r="6.5"/><text class="pin__n" x="335.4" y="210.5" text-anchor="middle">Orlen</text></g><g class="pin" data-id="pesa" data-x="233" data-y="169" tabindex="-1" role="button" aria-pressed="false" aria-label="Pesa, siedziba: Bydgoszcz"><circle class="pin__hit" cx="233.4" cy="169.5" r="15"/><circle class="pin__halo" cx="233.4" cy="169.5" r="17"/><circle class="pin__k" cx="233.4" cy="169.5" r="6.5"/><text class="pin__n" x="233.4" y="154.5" text-anchor="middle">Pesa</text></g><g class="pin" data-id="pko-bank-polski" data-x="414" data-y="274" tabindex="-1" role="button" aria-pressed="false" aria-label="PKO BP, siedziba: Warszawa"><circle class="pin__hit" cx="413.9" cy="274.2" r="15"/><circle class="pin__halo" cx="413.9" cy="274.2" r="17"/><circle class="pin__k" cx="413.9" cy="274.2" r="6.5"/><text class="pin__n" x="413.9" y="259.2" text-anchor="middle">PKO BP</text></g><g class="pin" data-id="polpharma" data-x="264" data-y="88" tabindex="-1" role="button" aria-pressed="false" aria-label="Polpharma, siedziba: Starogard Gdański"><circle class="pin__hit" cx="264.5" cy="87.9" r="15"/><circle class="pin__halo" cx="264.5" cy="87.9" r="17"/><circle class="pin__k" cx="264.5" cy="87.9" r="6.5"/><text class="pin__n" x="264.5" y="72.9" text-anchor="middle">Polpharma</text></g><g class="pin" data-id="selena" data-x="175" data-y="365" tabindex="-1" role="button" aria-pressed="false" aria-label="Selena, siedziba: Wrocław"><circle class="pin__hit" cx="175.0" cy="365.1" r="15"/><circle class="pin__halo" cx="175.0" cy="365.1" r="17"/><circle class="pin__k" cx="175.0" cy="365.1" r="6.5"/><text class="pin__n" x="175.0" y="350.1" text-anchor="middle">Selena</text></g><g class="pin" data-id="sniezka" data-x="396" data-y="256" tabindex="-1" role="button" aria-pressed="false" aria-label="Śnieżka, siedziba: Warszawa"><circle class="pin__hit" cx="395.9" cy="256.2" r="15"/><circle class="pin__halo" cx="395.9" cy="256.2" r="17"/><circle class="pin__k" cx="395.9" cy="256.2" r="6.5"/><text class="pin__n" x="395.9" y="241.2" text-anchor="middle">Śnieżka</text></g><g class="pin" data-id="tarczynski" data-x="173" data-y="343" tabindex="-1" role="button" aria-pressed="false" aria-label="Tarczyński, siedziba: Ujeździec Mały (gm. Trzebnica)"><circle class="pin__hit" cx="173.3" cy="343.0" r="15"/><circle class="pin__halo" cx="173.3" cy="343.0" r="17"/><circle class="pin__k" cx="173.3" cy="343.0" r="6.5"/><text class="pin__n" x="173.3" y="328.0" text-anchor="middle">Tarczyński</text></g><g class="pin" data-id="vox" data-x="172" data-y="233" tabindex="-1" role="button" aria-pressed="false" aria-label="VOX, siedziba: Czerwonak"><circle class="pin__hit" cx="171.5" cy="233.4" r="15"/><circle class="pin__halo" cx="171.5" cy="233.4" r="17"/><circle class="pin__k" cx="171.5" cy="233.4" r="6.5"/><text class="pin__n" x="171.5" y="218.4" text-anchor="middle">VOX</text></g><g class="pin" data-id="vrg" data-x="350" data-y="466" tabindex="-1" role="button" aria-pressed="false" aria-label="VRG, siedziba: Kraków"><circle class="pin__hit" cx="349.8" cy="466.3" r="15"/><circle class="pin__halo" cx="349.8" cy="466.3" r="17"/><circle class="pin__k" cx="349.8" cy="466.3" r="6.5"/><text class="pin__n" x="349.8" y="451.3" text-anchor="middle">VRG</text></g><g class="pin" data-id="wisniowski" data-x="394" data-y="506" tabindex="-1" role="button" aria-pressed="false" aria-label="Wiśniowski, siedziba: Wielogłowy"><circle class="pin__hit" cx="394.4" cy="505.7" r="15"/><circle class="pin__halo" cx="394.4" cy="505.7" r="17"/><circle class="pin__k" cx="394.4" cy="505.7" r="6.5"/><text class="pin__n" x="394.4" y="490.7" text-anchor="middle">Wiśniowski</text></g><g class="pin" data-id="wittchen" data-x="401" data-y="243" tabindex="-1" role="button" aria-pressed="false" aria-label="Wittchen, siedziba: Palmiry (gm. Czosnów)"><circle class="pin__hit" cx="400.6" cy="242.6" r="15"/><circle class="pin__halo" cx="400.6" cy="242.6" r="17"/><circle class="pin__k" cx="400.6" cy="242.6" r="6.5"/><text class="pin__n" x="400.6" y="227.6" text-anchor="middle">Wittchen</text></g><g class="pin" data-id="ziaja" data-x="272" data-y="60" tabindex="-1" role="button" aria-pressed="false" aria-label="Ziaja, siedziba: Gdańsk"><circle class="pin__hit" cx="271.7" cy="60.3" r="15"/><circle class="pin__halo" cx="271.7" cy="60.3" r="17"/><circle class="pin__k" cx="271.7" cy="60.3" r="6.5"/><text class="pin__n" x="271.7" y="45.3" text-anchor="middle">Ziaja</text></g></g>
+<!-- MAPA:END -->
+        </svg>
+      </figure>
+      <article class="akarta" id="karta" aria-live="polite" aria-atomic="true">
+        <p class="akarta__miasto pinezka" data-k="miasto_opis">Siedziba</p>
+        <p class="akarta__nazwa" data-k="nazwa">Wybierz punkt na mapie</p>
+        <p class="akarta__kat" data-k="kategoria"></p>
+        <dl class="akarta__m">
+          <div><dt>Siedziba</dt><dd data-k="miasto"></dd></div>
+          <div><dt>Kapitał</dt><dd data-k="kapital"></dd></div>
+        </dl>
+        <p class="akarta__fakt" data-k="fakt"></p>
+        <div class="akarta__zr">
+          <p><span>Siedziba: </span><a data-zr="siedziba" href="#" target="_blank" rel="noopener">źródło</a></p>
+          <p><span>Kapitał: </span><a data-zr="kapital" href="#" target="_blank" rel="noopener">źródło</a></p>
+          <p><span>Fakt: </span><a data-zr="fakt" href="#" target="_blank" rel="noopener">źródło</a></p>
         </div>
-        <p><a class="link-dalej" href="#kupujacy" data-etk-open>Dopisz się do swojej etykiety</a></p>
-      </section>
-
-      <!-- POZ. 03 · DOWODY -->
-      <section class="sekcja" id="poz-03" data-etk="dowod" aria-labelledby="h-03">
-        <p class="poz">Poz. 03</p>
-        <h2 class="h-xl" id="h-03">Polskie nie z sentymentu. Z rachunku.</h2>
-        <p class="lead">Patriotyzm gospodarczy to nie emocja. To prosta mechanika: pieniądz wydany tutaj pracuje tutaj dłużej.</p>
-        <ol class="dowody">
-          <li>
-            <h3 class="h-l">Pensje.</h3>
-            <p>Firmy z Polski zatrudniają tu ludzi, którzy wydają pensje w Twojej okolicy. Małe i średnie firmy wytwarzają prawie co drugą złotówkę PKB.</p>
-            <dl class="wiersze dowody__wartosci">
-              <div class="wiersz wiersz--mocny"><dt>Pracujący w MŚP</dt><dd class="wiersz__v">6,9 mln osób</dd></div>
-              <div class="wiersz wiersz--mocny"><dt>Udział MŚP w PKB</dt><dd class="wiersz__v">46,6%</dd></div>
-              <div class="wiersz wiersz--mocny"><dt>Zatrudnieni w firmach kontrolowanych z zagranicy</dt><dd class="wiersz__v">34% w Polsce, 15% średnio w UE</dd></div>
-            </dl>
-            <p class="zrodlo">PARP, „Raport o stanie sektora MŚP w Polsce 2025” (PKB: dane 2022, pracujący: dane 2023). <a href="https://redakcja.parp.gov.pl/attachments/article/88882/15%20lipca%20raport%20o%20stanie%20sektora%20M%C5%9AP.pdf" target="_blank" rel="noopener">parp.gov.pl</a> · Eurostat, dane 2022, publ. 21.11.2024. <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20241121-2" target="_blank" rel="noopener">ec.europa.eu/eurostat</a></p>
-          </li>
-          <li>
-            <h3 class="h-l">Podatki.</h3>
-            <p>Firma z siedzibą w Polsce rozlicza tu podatek dochodowy. Z niego są szkoły, drogi, szpitale.</p>
-            <dl class="wiersze dowody__wartosci">
-              <div class="wiersz wiersz--mocny"><dt>Wpływy z CIT, budżet państwa i samorządy</dt><dd class="wiersz__v">86,6 mld zł w 2024</dd></div>
-            </dl>
-            <p class="zrodlo">Ministerstwo Finansów, odpowiedź na interpelację nr 15986, 2.04.2026. <a href="https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDSWJ57/i15986-o1.pdf" target="_blank" rel="noopener">sejm.gov.pl</a></p>
-          </li>
-          <li>
-            <h3 class="h-l">Zysk, który zostaje.</h3>
-            <p>Zysk polskiej firmy najczęściej wraca do niej: nowa maszyna, nowy etat, nowy produkt. Część zysku firm z kapitałem zagranicznym trafia do właścicieli za granicą. Pokazujemy skalę, bez oceniania.</p>
-            <dl class="wiersze dowody__wartosci">
-              <div class="wiersz wiersz--mocny"><dt>Dywidendy wypłacone inwestorom zagranicznym, 2024</dt><dd class="wiersz__v">63,6 mld zł</dd></div>
-              <div class="wiersz"><dt>To samo w 2020</dt><dd>34,7 mld zł</dd></div>
-              <div class="wiersz"><dt>Uczciwie: zyski reinwestowane w Polsce przez inwestorów zagranicznych, 2024</dt><dd>56,4 mld zł</dd></div>
-            </dl>
-            <p class="zrodlo">NBP, „Dochody zagranicznych inwestorów bezpośrednich w Polsce w 2024 r.”, tab. 3. <a href="https://static.nbp.pl/dane/inwestycje/zib_2024_n.pdf" target="_blank" rel="noopener">nbp.pl</a></p>
-          </li>
-        </ol>
-        <p class="dowody__domkniecie h-l">Nie musisz wierzyć nam na słowo. Każda liczba ma źródło.</p>
-        <a class="cta cta--obrys" href="dlaczego/index.html">Zobacz wszystkie dowody</a>
-      </section>
-
-      <!-- POZ. 04 · TEST ETYKIETY -->
-      <section class="sekcja" id="poz-04" data-etk="sprawdz" aria-labelledby="h-04">
-        <p class="poz">Poz. 04</p>
-        <h2 class="h-xl" id="h-04">Biało-czerwone opakowanie niczego nie dowodzi.</h2>
-        <p class="lead">Pięć zdań. Prawda czy fałsz? Dwie minuty i w sklepie już nie dasz się nabrać.</p>
-        <ol class="test">
-          <li class="test__p" data-odp="f">
-            <p class="test__teza">„Kod kreskowy zaczynający się od 590 oznacza polski produkt.”</p>
-            <div class="test__przyciski" hidden><button type="button" data-o="p">Prawda</button><button type="button" data-o="f">Fałsz</button></div>
-            <details><summary>Odpowiedź</summary><p><strong>Fałsz.</strong> Prefiks 590 oznacza, że kod nadała organizacja GS1 Polska. Mówi, gdzie firma zarejestrowała kod, a nie gdzie powstał produkt ani czyj jest kapitał.</p><p class="zrodlo">GS1 Polska. <a href="https://gs1pl.org/prefiks-gs1-firmy-a-prefiksy-gs1/" target="_blank" rel="noopener">gs1pl.org</a></p></details>
-          </li>
-          <li class="test__p" data-odp="f">
-            <p class="test__teza">„Napis »Pakowano w Polsce« znaczy to samo co »Wyprodukowano w Polsce«.”</p>
-            <div class="test__przyciski" hidden><button type="button" data-o="p">Prawda</button><button type="button" data-o="f">Fałsz</button></div>
-            <details><summary>Odpowiedź</summary><p><strong>Fałsz.</strong> Pakowanie to nie produkcja. Sprawdź, gdzie produkt został wytworzony.</p></details>
-          </li>
-          <li class="test__p" data-odp="f">
-            <p class="test__teza">„Polska nazwa marki gwarantuje polskiego właściciela.”</p>
-            <div class="test__przyciski" hidden><button type="button" data-o="p">Prawda</button><button type="button" data-o="f">Fałsz</button></div>
-            <details><summary>Odpowiedź</summary><p><strong>Fałsz.</strong> Nazwa może zostać, a właściciel się zmienić. Właściciela sprawdzisz w KRS i w Centralnym Rejestrze Beneficjentów Rzeczywistych.</p></details>
-          </li>
-          <li class="test__p" data-odp="p">
-            <p class="test__teza">„Firma z siedzibą w Polsce płaci w Polsce podatek dochodowy od swojej działalności.”</p>
-            <div class="test__przyciski" hidden><button type="button" data-o="p">Prawda</button><button type="button" data-o="f">Fałsz</button></div>
-            <details><summary>Odpowiedź</summary><p><strong>Co do zasady prawda.</strong> Spółka z siedzibą w Polsce jest tu rezydentem podatkowym. <span class="do-uzupelnienia">[DO WERYFIKACJI: sformułowanie u doradcy podatkowego]</span></p></details>
-          </li>
-          <li class="test__p" data-odp="p">
-            <p class="test__teza">„Na żywności znak »Produkt polski« ma określone ustawowo warunki.”</p>
-            <div class="test__przyciski" hidden><button type="button" data-o="p">Prawda</button><button type="button" data-o="f">Fałsz</button></div>
-            <details><summary>Odpowiedź</summary><p><strong>Prawda.</strong> Oznaczenie „Produkt polski” na żywności reguluje art. 7b ustawy o jakości handlowej artykułów rolno-spożywczych (od 1.01.2017 r.). Znak mówi o produkcji i surowcach, nie o kapitale właściciela marki. <span class="do-uzupelnienia">[DO WERYFIKACJI: aktualne brzmienie ustawy]</span></p></details>
-          </li>
-        </ol>
-        <p class="test__wynik h-l" data-test-wynik aria-live="polite" hidden></p>
-        <a class="link-dalej" href="jak-rozpoznac/index.html">Więcej o rozpoznawaniu polskich produktów</a>
-      </section>
-
-      <!-- POZ. 05 · PÓŁKA -->
-      <section class="sekcja" id="poz-05" data-etk="kupic" aria-labelledby="h-05">
-        <p class="poz">Poz. 05</p>
-        <h2 class="h-xl" id="h-05">Tu jest Twoja półka.</h2>
-        <p class="lead">Firmy z Polski, sprawdzane według jawnych kryteriów. Każda ma metryczkę: siedziba, produkcja, kapitał, podatki.</p>
-        <ul class="polka" id="polka" aria-live="polite">
-          <li class="polka__pusto">
-            <p class="h-l">Pierwsza półka w budowie.</p>
-            <p>Pokazujemy tylko firmy z potwierdzonym faktem i źródłem. Wolimy pustą półkę niż półkę z przypadku.</p>
-          </li>
-        </ul>
-        <p class="polka__nota">Katalog w przygotowaniu: każdą firmę weryfikujemy przed publikacją.</p>
-        <div class="polka__akcje">
-          <a class="cta cta--obrys" href="katalog/index.html">Przeglądaj katalog</a>
-          <a class="link-dalej" href="zglos-firme/index.html">Znasz firmę, której tu brakuje? Zgłoś ją</a>
-        </div>
-      </section>
-
-      <!-- POZ. 06 · POLSKIE TO ADRES -->
-      <section class="sekcja adres" id="poz-06" data-etk="sklad" aria-labelledby="h-06">
-        <p class="poz">Poz. 06</p>
-        <h2 class="h-2xl" id="h-06">Polskie to adres, nie pochodzenie.</h2>
-        <p class="lead">Polska firma to firma, która tu ma siedzibę, tu produkuje i tu płaci podatki. Jej założycielka może pochodzić z Wrocławia, z Kijowa albo z Lyonu. Dla Twojej okolicy liczy się, gdzie trafia pensja i podatek.</p>
-        <p>Nie mówimy „nie kupuj zagranicznego”. Mówimy: kiedy masz wybór, sprawdź, co zostanie tutaj.</p>
-        <a class="link-dalej" href="manifest/index.html">Przeczytaj manifest</a>
-      </section>
-
-      <!-- POZ. 07 · DEKLARACJA -->
-      <section class="sekcja" id="poz-07" data-etk="kupujacy" aria-labelledby="h-07">
-        <p class="poz">Poz. 07</p>
-        <h2 class="h-xl" id="h-07">Podpisz pod paragonem.</h2>
-        <p class="lead">Trzy proste zobowiązania. Żadnych składek, żadnych bojkotów.</p>
-        <ol class="deklaracja">
-          <li>Kiedy mam porównywalny wybór, sprawdzam, czy produkt jest z Polski.</li>
-          <li>Raz w miesiącu świadomie kupuję coś od polskiej firmy, której wcześniej nie znałem(-am).</li>
-          <li>Gdy znajdę dobrą polską firmę, mówię o niej innym.</li>
-        </ol>
-        <div class="deklaracja__akcje">
-          <a class="cta" href="deklaracja/index.html">Podpisz deklarację w 30 sekund</a>
-          <a class="link-dalej" href="#kupujacy" data-etk-open>Wpisz się w wiersz „Kupujący” i pobierz swoją etykietę</a>
-        </div>
-        <p class="maly deklaracja__co">Po podpisie dostajesz jeden e-mail z linkiem. Kliknięcie dopisuje Cię do licznika kampanii. Etykietę z Twoim imieniem pobierzesz od razu, tutaj, bez podawania adresu.</p>
-      </section>
+      </article>
+      <p class="mapa__pod">Na mapie: <span data-liczba-firm>29</span> firm z polskim kapitałem. Każdy punkt to adres siedziby potwierdzony źródłem. Punkt wybierzesz myszą, palcem albo strzałkami. Mapa: Natural Earth, domena publiczna.</p>
     </div>
   </div>
+</section>
 
-  <!-- POZ. 08 · DLA FIRM -->
-  <section class="sekcja firmy" id="poz-08" aria-labelledby="h-08">
-    <div class="wrap firmy__siatka">
-      <div>
-        <p class="poz">Poz. 08</p>
-        <h2 class="h-2xl" id="h-08">Robisz to w Polsce? Pokaż to.</h2>
+<section class="pasmo" aria-labelledby="h-pasmo">
+  <div class="wrap pasmo__glowa">
+    <h2 id="h-pasmo" class="pasmo__t">Robione tutaj</h2>
+    <p class="maly">Piekarnia, warsztat, hala targowa, fabryka pociągów. Polskie to nie kolor opakowania, tylko konkretne miejsca i ludzie.</p>
+  </div>
+  <ul class="pasmo__lista" aria-label="Zdjęcia miejsc i rzemiosła z Polski">
+    <li><figure class="foto"><img src="assets/img/foto/chleb.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Półki z bochenkami i bułkami w piekarni."><figcaption><b>Świebodzin.</b> Pieczywo w sklepie piekarni. Fot. GeoMancer448, <a href="https://commons.wikimedia.org/wiki/File:Bread_in_shop.jpg" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure></li>
+    <li><figure class="foto"><img src="assets/img/foto/pierniki.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Rzeźbione drewniane formy do pierników w muzealnej gablocie."><figcaption><b>Toruń.</b> Formy piernikarskie w Muzeum Toruńskiego Piernika. Fot. Ptjackyll, <a href="https://commons.wikimedia.org/wiki/File:Gingerbread_molds.jpg" target="_blank" rel="noopener">CC0</a></figcaption></figure></li>
+    <li><figure class="foto"><img src="assets/img/foto/ceramika.webp" width="1600" height="1200" loading="lazy" decoding="async" alt="Ręcznie malowany kubek w niebieskie wzory ceramiki bolesławieckiej."><figcaption><b>Ceramika bolesławiecka.</b> Malowanie stemplem, warsztat w Katowicach, 2024. Fot. Aliceinthealice, <a href="https://commons.wikimedia.org/wiki/File:Boles%C5%82awiec_pottery_workshop_at_Wikimania_2024_05.jpg" target="_blank" rel="noopener">CC0</a></figcaption></figure></li>
+    <li><figure class="foto"><img src="assets/img/foto/pociagi.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Dwa pociągi pasażerskie, Newag Impuls i Pesa Elf 2, na stacji w Katowicach."><figcaption><b>Nowy Sącz i Bydgoszcz.</b> Pociągi Newag Impuls i Pesa Elf 2. Fot. RAIL P, <a href="https://commons.wikimedia.org/wiki/File:Newag_Impuls_%26_Pesa_Elf_2_Koleje_%C5%9Al%C4%85skie,_Katowice.jpg" target="_blank" rel="noopener">CC0</a></figcaption></figure></li>
+    <li><figure class="foto"><img src="assets/img/foto/paczki.webp" width="1600" height="1067" loading="lazy" decoding="async" alt="Regały pełne pączków na stoisku cukierni."><figcaption><b>Łódź.</b> Stoisko cukierni w tłusty czwartek. Fot. Magic Madzik, <a href="https://commons.wikimedia.org/wiki/File:P%C4%85czki_for_Fat_Thursday.jpg" target="_blank" rel="noopener">CC BY 2.0</a></figcaption></figure></li>
+    <li><figure class="foto"><img src="assets/img/foto/hala.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Wnętrze Hali Mirowskiej w Warszawie ze stoiskami."><figcaption><b>Warszawa.</b> Hala Mirowska. Fot. Cybularny, <a href="https://commons.wikimedia.org/wiki/File:2026_Warszawa_Hala_Mirowska,_wn%C4%99trze,_4.jpg" target="_blank" rel="noopener">CC BY 4.0</a></figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="sekcja ile" id="ile" aria-labelledby="h-ile">
+  <div class="wrap ile__siatka">
+    <div>
+      <h2 id="h-ile" class="h-2xl">Każdy paragon ma adres.</h2>
+      <p class="lead">Wpisz, ile wydajesz miesięcznie na zakupy. Pokażemy, ile mogłoby dodatkowo zostać w Polsce, gdybyś część z nich przesunął(-ęła) do firm z Polski.</p>
+      <p class="maly ile__uwaga">Liczymy prosto i jawnie: przesunięta złotówka zostawia w kraju 79 gr zamiast 25 gr. Wynik to szacunek, nie wyliczenie księgowe.</p>
+    </div>
+    <div class="kalk" id="kalk" role="group" aria-label="Kalkulator: ile zostaje w Polsce">
+      <div class="pole">
+        <label for="kwota">Miesięcznie na zakupy wydaję</label>
+        <div class="pole__para"><input type="range" id="kwota-s" min="200" max="10000" step="50" value="2000" aria-label="Kwota miesięczna, suwak"><span class="pole__l"><input type="number" id="kwota" min="0" max="100000" step="10" value="2000" inputmode="numeric"> zł</span></div>
       </div>
-      <div>
-        <p class="lead">Wpis do katalogu jest bezpłatny. Potrzebujemy kilku informacji o firmie i dokumentów, które to potwierdzają. Odpowiadamy w ciągu <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: np. 14]</span> dni.</p>
-        <ol class="kroki">
-          <li><strong>Wypełniasz zgłoszenie.</strong> Około 10 minut.</li>
-          <li><strong>Sprawdzamy</strong> siedzibę, produkcję i kapitał w rejestrach publicznych.</li>
-          <li><strong>Twoja firma trafia do katalogu</strong> z metryczką. Ty decydujesz, czy z logo.</li>
-        </ol>
-        <p class="maly">Nie sprzedajemy miejsc w katalogu. Nie da się do niego wejść inaczej niż przez kryteria.</p>
-        <div class="firmy__akcje">
-          <a class="cta" href="zglos-firme/index.html">Zgłoś firmę</a>
-          <a class="link-dalej" href="zasady-katalogu/index.html">Zobacz kryteria</a>
+      <div class="pole">
+        <label for="udzial">Od firm z Polski kupuję mniej więcej</label>
+        <div class="pole__para"><input type="range" id="udzial" min="0" max="100" step="5" value="50"><output id="udzial-o" for="udzial" class="pole__l">50%</output></div>
+        <span class="pomoc">To Twój szacunek. Nikt go nie sprawdza.</span>
+      </div>
+      <div class="wynik" aria-live="polite">
+        <p>Gdybyś przesunął(-ęła) <b data-w="pp">10</b> pkt proc. zakupów na polskie, czyli <b data-w="x">200 zł</b> miesięcznie, w Polsce zostałoby dodatkowo około</p>
+        <p class="wynik__liczba"><span data-w="z">1296 zł</span> <small>rocznie</small></p>
+        <p class="zrodlo">Różnica 79 gr i 25 gr z każdej przesuniętej złotówki × 12 miesięcy. Grant Thornton, <a href="https://grantthornton.pl/publikacja/dokad-trafiaja-pieniadze-ktore-wydajemy-w-sklepach/" target="_blank" rel="noopener">„Miliardy zostające w Polsce”</a>, 2019 (dane z 2018 r., najnowsze dostępne).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sekcja dowody" id="dowody" aria-labelledby="h-dowody">
+  <div class="wrap">
+    <h2 id="h-dowody" class="h-2xl dowody__t">Polskie nie z sentymentu. Z rachunku.</h2>
+    <div class="dowody__tekst">
+      <p class="dowody__zdanie">Z każdej złotówki wydanej na produkt polskiej firmy, wytworzony w Polsce, w kraju zostaje <mark>79 groszy</mark><sup><a href="#z1" aria-label="przypis 1">1</a></sup>. Przy produkcie zagranicznej firmy wytworzonym za granicą zostaje <mark>25 groszy</mark><sup><a href="#z1" aria-label="przypis 1">1</a></sup>. Przesunięcie zaledwie 1% wydatków na polskie to <mark>6,6 mld zł rocznie</mark><sup><a href="#z1" aria-label="przypis 1">1</a></sup> więcej w Polsce.</p>
+      <p class="dowody__zdanie">Małe i średnie firmy wytwarzają <mark>46,6% PKB</mark><sup><a href="#z2" aria-label="przypis 2">2</a></sup> i zatrudniają <mark>6,9 mln osób</mark><sup><a href="#z2" aria-label="przypis 2">2</a></sup>, które wydają pensje w Twojej okolicy. Podatek CIT dał budżetowi i samorządom <mark>86,6 mld zł</mark><sup><a href="#z3" aria-label="przypis 3">3</a></sup> w 2024 r.</p>
+      <p class="dowody__zdanie">A zysk? Inwestorzy zagraniczni wypłacili z Polski <mark>63,6 mld zł</mark><sup><a href="#z4" aria-label="przypis 4">4</a></sup> dywidend w 2024 r., prawie dwa razy więcej niż w 2020 r. Uczciwie: <mark>56,4 mld zł</mark><sup><a href="#z4" aria-label="przypis 4">4</a></sup> zysków reinwestowali tutaj, a ich firmy dają pracę <mark>34%</mark><sup><a href="#z5" aria-label="przypis 5">5</a></sup> zatrudnionych (w UE średnio 15%).</p>
+      <p class="dowody__zdanie dowody__zdanie--cicho">Deklarujemy, że chcemy kupować lokalnie, ale robimy to coraz rzadziej. Indeks skłonności do kupowania lokalnie spadł w 11 lat z <mark>86,6 do 68,1 pkt</mark><sup><a href="#z6" aria-label="przypis 6">6</a></sup>. Ta kampania jest o tej różnicy.</p>
+    </div>
+    <ol class="dowody__zrodla" aria-label="Źródła">
+      <li id="z1">Grant Thornton, <a href="https://grantthornton.pl/publikacja/dokad-trafiaja-pieniadze-ktore-wydajemy-w-sklepach/" target="_blank" rel="noopener">„Miliardy zostające w Polsce”</a>, 8.10.2019. Symulacja na danych o konsumpcji z 2018 r.</li>
+      <li id="z2">PARP, <a href="https://redakcja.parp.gov.pl/attachments/article/88882/15%20lipca%20raport%20o%20stanie%20sektora%20M%C5%9AP.pdf" target="_blank" rel="noopener">Raport o stanie sektora MŚP w Polsce 2025</a> (PKB: dane 2022, pracujący: 2023).</li>
+      <li id="z3">Ministerstwo Finansów, <a href="https://api.sejm.gov.pl/sejm/term10/interpellations/attachment/ATTDSWJ57/i15986-o1.pdf" target="_blank" rel="noopener">odpowiedź na interpelację nr 15986</a>, 2.04.2026.</li>
+      <li id="z4">NBP, <a href="https://static.nbp.pl/dane/inwestycje/zib_2024_n.pdf" target="_blank" rel="noopener">Dochody zagranicznych inwestorów bezpośrednich w Polsce w 2024 r.</a>, tab. 3.</li>
+      <li id="z5">Eurostat, <a href="https://ec.europa.eu/eurostat/en/web/products-eurostat-news/w/ddn-20241121-2" target="_blank" rel="noopener">komunikat z 21.11.2024</a> (dane 2022).</li>
+      <li id="z6">Grant Thornton, <a href="https://grantthornton.pl/wp-content/uploads/2022/08/Buy-Locally-Index-by-Grant-Thornton-RAPORT-2022.pdf" target="_blank" rel="noopener">Buy Locally Index 2022</a>.</li>
+    </ol>
+    <p class="dowody__dalej"><a class="cta cta--obrys" href="dlaczego/index.html">Wszystkie dowody i kontrargumenty</a></p>
+  </div>
+</section>
+
+<!-- HISTORIE:START -->
+<section class="sekcja historie" aria-labelledby="h-historie">
+  <div class="wrap">
+    <div class="historie__glowa">
+      <h2 id="h-historie" class="h-2xl">Za każdym punktem jest adres i historia.</h2>
+      <p class="lead">Garaż w Gdańsku, warsztat kolejowy z 1876 r., spółdzielnia rolników z Podlasia. Cztery adresy z mapy, opisane na podstawie źródeł.</p>
+    </div>
+    <ol class="historie__lista">
+      <li class="historia">
+        <div><p class="historia__miasto">Nowy Sącz</p><p class="historia__firma">Fakro, Newag, Wiśniowski</p></div>
+        <div class="historia__tekst">
+          <p>W 1876 r. powstały tu Cesarsko-Królewskie Warsztaty Kolejowe, z których wywodzi się Newag, dziś producent pociągów. W 1989 r. w pobliskich Wielogłowach Andrzej Wiśniowski założył firmę produkującą bramy i ogrodzenia. W styczniu 1991 r. w przydomowym garażu zarejestrowano Fakro, dziś producenta okien dachowych.</p>
+          <p class="zrodlo">Źródła: <a href="https://newag.pl/en/?p=16" target="_blank" rel="noopener">Newag, historia</a>; <a href="https://xyz.pl/?p=118892" target="_blank" rel="noopener">XYZ.pl, 1.10.2025</a>; <a href="https://www.fakro.com/information-about-the-company/history/" target="_blank" rel="noopener">Fakro, historia</a>.</p>
+          <button type="button" class="historia__pokaz" data-pokaz="fakro">Pokaż na mapie</button>
         </div>
-      </div>
-    </div>
-  </section>
+      </li>
+      <li class="historia">
+        <div><p class="historia__miasto">Gdańsk</p><p class="historia__firma">Ziaja</p></div>
+        <div class="historia__tekst">
+          <p>W 1989 r. farmaceuci Zenon i Aleksandra Ziajowie zaczęli w przydomowym garażu produkować krem oliwkowy. Firma do dziś jest rodzinna i ma siedzibę w Gdańsku.</p>
+          <p class="zrodlo">Źródło: <a href="https://ie.ziaja.com/company/ziaja-history" target="_blank" rel="noopener">Ziaja, historia firmy</a>.</p>
+          <button type="button" class="historia__pokaz" data-pokaz="ziaja">Pokaż na mapie</button>
+        </div>
+      </li>
+      <li class="historia">
+        <div><p class="historia__miasto">Grajewo</p><p class="historia__firma">Mlekpol</p></div>
+        <div class="historia__tekst">
+          <p>Spółdzielnię Mleczarską w Grajewie utworzono w 1980 r., a mleko Łaciate trafiło na rynek w 1995 r. Spółdzielnia należy do swoich członków, więc zysk nie wyjeżdża z regionu.</p>
+          <p class="zrodlo">Źródło: <a href="https://mlekpol.com.pl/index.php/en/about-company/history/" target="_blank" rel="noopener">Mlekpol, historia</a>.</p>
+          <button type="button" class="historia__pokaz" data-pokaz="laciate-mlekpol">Pokaż na mapie</button>
+        </div>
+      </li>
+      <li class="historia">
+        <div><p class="historia__miasto">Krotoszyn</p><p class="historia__firma">Dino</p></div>
+        <div class="historia__tekst">
+          <p>Tomasz Biernacki otworzył pierwszy sklep sieci w Krotoszynie w 1999 r. Siedziba spółki jest tam do dziś, a założyciel ma 50,99% akcji.</p>
+          <p class="zrodlo">Źródła: <a href="https://en.wikipedia.org/wiki/Dino_Polska" target="_blank" rel="noopener">Wikipedia, Dino Polska</a>; <a href="https://www.bankier.pl/gielda/notowania/akcje/DINOPL/akcjonariat" target="_blank" rel="noopener">Bankier.pl, akcjonariat</a>.</p>
+          <button type="button" class="historia__pokaz" data-pokaz="dino">Pokaż na mapie</button>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+<!-- HISTORIE:END -->
 
-  <!-- POZ. 09 · ZANIEŚ TO DALEJ -->
-  <section class="sekcja dalej pelny" id="poz-09" aria-labelledby="h-09">
-    <div class="wrap">
-      <p class="poz">Poz. 09</p>
-      <h2 class="h-2xl" id="h-09">Jedna osoba to paragon. Tysiąc to rynek.</h2>
-      <p class="lead">Udostępnij kampanię, zostań ambasadorem albo zaproś nas do swojej gminy, szkoły, redakcji.</p>
-      <ol class="sciezki">
-        <li>
-          <h3 class="h-l">Udostępnij.</h3>
-          <p>Jedno zdanie i link. Reszta zrobi się sama.</p>
-          <p class="sciezki__linki"><a class="link-dalej" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpostawnapolskie.pl%2F" target="_blank" rel="noopener">Facebook</a> <a class="link-dalej" href="https://x.com/intent/post?text=Kupujesz%20tu.%20Zostaje%20tu.%20Policz%20sw%C3%B3j%20paragon%3A&amp;url=https%3A%2F%2Fpostawnapolskie.pl%2F&amp;hashtags=PostawNaPolskie" target="_blank" rel="noopener">X</a></p>
-        </li>
-        <li>
-          <h3 class="h-l">Zostań ambasadorem.</h3>
-          <p>Dla twórców, organizacji, izb i samorządów.</p>
-          <a class="link-dalej" href="dolacz/index.html">Zgłoś partnerstwo</a>
-        </li>
-        <li>
-          <h3 class="h-l">Piszesz o nas?</h3>
-          <p>Pakiet prasowy, dane ze źródłami, kontakt.</p>
-          <a class="link-dalej" href="media/index.html">Pakiet dla mediów</a>
-        </li>
+<section class="sekcja polka" aria-labelledby="h-polka">
+  <div class="wrap">
+    <div class="polka__glowa">
+      <h2 id="h-polka" class="h-2xl">Tu jest Twoja półka.</h2>
+      <p class="lead">Wybierz firmę, a mapa pokaże jej adres i metryczkę. Każda pozycja ma źródło siedziby, kapitału i faktu.</p>
+    </div>
+    <ul class="adresy" aria-label="Firmy na mapie"><!-- LISTA:START --><li><button type="button" data-pokaz="adamed" aria-pressed="false"><span class="adresy__n">Adamed</span><span class="adresy__m">Pieńków (gm. Czosnów)</span><span class="adresy__k">farmacja</span></button></li><li><button type="button" data-pokaz="amica" aria-pressed="false"><span class="adresy__n">Amica</span><span class="adresy__m">Wronki</span><span class="adresy__k">AGD</span></button></li><li><button type="button" data-pokaz="ccc" aria-pressed="false"><span class="adresy__n">CCC</span><span class="adresy__m">Polkowice</span><span class="adresy__k">obuwie</span></button></li><li><button type="button" data-pokaz="dino" aria-pressed="false"><span class="adresy__n">Dino</span><span class="adresy__m">Krotoszyn</span><span class="adresy__k">handel spożywczy</span></button></li><li><button type="button" data-pokaz="dr-irena-eris" aria-pressed="false"><span class="adresy__n">Dr Irena Eris</span><span class="adresy__m">Piaseczno</span><span class="adresy__k">kosmetyki</span></button></li><li><button type="button" data-pokaz="drutex" aria-pressed="false"><span class="adresy__n">Drutex</span><span class="adresy__m">Bytów</span><span class="adresy__k">okna i drzwi</span></button></li><li><button type="button" data-pokaz="fakro" aria-pressed="false"><span class="adresy__n">Fakro</span><span class="adresy__m">Nowy Sącz</span><span class="adresy__k">okna dachowe</span></button></li><li><button type="button" data-pokaz="grycan" aria-pressed="false"><span class="adresy__n">Grycan</span><span class="adresy__m">Majdan (gm. Wiązowna)</span><span class="adresy__k">lody</span></button></li><li><button type="button" data-pokaz="kgs" aria-pressed="false"><span class="adresy__n">KGS</span><span class="adresy__m">Toruń</span><span class="adresy__k">żywność (cukier)</span></button></li><li><button type="button" data-pokaz="lot" aria-pressed="false"><span class="adresy__n">LOT</span><span class="adresy__m">Warszawa</span><span class="adresy__k">lotnictwo</span></button></li><li><button type="button" data-pokaz="lpp" aria-pressed="false"><span class="adresy__n">LPP</span><span class="adresy__m">Gdańsk</span><span class="adresy__k">odzież</span></button></li><li><button type="button" data-pokaz="maspex" aria-pressed="false"><span class="adresy__n">Maspex</span><span class="adresy__m">Wadowice</span><span class="adresy__k">żywność i napoje</span></button></li><li><button type="button" data-pokaz="mennica-polska" aria-pressed="false"><span class="adresy__n">Mennica Polska</span><span class="adresy__m">Warszawa</span><span class="adresy__k">mennica, numizmatyka</span></button></li><li><button type="button" data-pokaz="mlekovita" aria-pressed="false"><span class="adresy__n">Mlekovita</span><span class="adresy__m">Wysokie Mazowieckie</span><span class="adresy__k">nabiał</span></button></li><li><button type="button" data-pokaz="laciate-mlekpol" aria-pressed="false"><span class="adresy__n">Mlekpol</span><span class="adresy__m">Grajewo</span><span class="adresy__k">nabiał</span></button></li><li><button type="button" data-pokaz="mokate" aria-pressed="false"><span class="adresy__n">Mokate</span><span class="adresy__m">Ustroń</span><span class="adresy__k">kawa i herbata</span></button></li><li><button type="button" data-pokaz="newag" aria-pressed="false"><span class="adresy__n">Newag</span><span class="adresy__m">Nowy Sącz</span><span class="adresy__k">tabor kolejowy</span></button></li><li><button type="button" data-pokaz="orlen" aria-pressed="false"><span class="adresy__n">Orlen</span><span class="adresy__m">Płock</span><span class="adresy__k">paliwa i energia</span></button></li><li><button type="button" data-pokaz="pesa" aria-pressed="false"><span class="adresy__n">Pesa</span><span class="adresy__m">Bydgoszcz</span><span class="adresy__k">tabor kolejowy</span></button></li><li><button type="button" data-pokaz="pko-bank-polski" aria-pressed="false"><span class="adresy__n">PKO BP</span><span class="adresy__m">Warszawa</span><span class="adresy__k">bankowość</span></button></li><li><button type="button" data-pokaz="polpharma" aria-pressed="false"><span class="adresy__n">Polpharma</span><span class="adresy__m">Starogard Gdański</span><span class="adresy__k">farmacja</span></button></li><li><button type="button" data-pokaz="selena" aria-pressed="false"><span class="adresy__n">Selena</span><span class="adresy__m">Wrocław</span><span class="adresy__k">chemia budowlana</span></button></li><li><button type="button" data-pokaz="sniezka" aria-pressed="false"><span class="adresy__n">Śnieżka</span><span class="adresy__m">Warszawa</span><span class="adresy__k">farby</span></button></li><li><button type="button" data-pokaz="tarczynski" aria-pressed="false"><span class="adresy__n">Tarczyński</span><span class="adresy__m">Ujeździec Mały (gm. Trzebnica)</span><span class="adresy__k">wędliny</span></button></li><li><button type="button" data-pokaz="vox" aria-pressed="false"><span class="adresy__n">VOX</span><span class="adresy__m">Czerwonak</span><span class="adresy__k">meble</span></button></li><li><button type="button" data-pokaz="vrg" aria-pressed="false"><span class="adresy__n">VRG</span><span class="adresy__m">Kraków</span><span class="adresy__k">odzież i biżuteria</span></button></li><li><button type="button" data-pokaz="wisniowski" aria-pressed="false"><span class="adresy__n">Wiśniowski</span><span class="adresy__m">Wielogłowy</span><span class="adresy__k">bramy, ogrodzenia, drzwi</span></button></li><li><button type="button" data-pokaz="wittchen" aria-pressed="false"><span class="adresy__n">Wittchen</span><span class="adresy__m">Palmiry (gm. Czosnów)</span><span class="adresy__k">galanteria skórzana</span></button></li><li><button type="button" data-pokaz="ziaja" aria-pressed="false"><span class="adresy__n">Ziaja</span><span class="adresy__m">Gdańsk</span><span class="adresy__k">kosmetyki</span></button></li><!-- LISTA:END --></ul>
+    <p class="maly polka__nota">Stan na grudzień 2026 r. Akcjonariaty się zmieniają, dlatego każdą firmę sprawdzamy ponownie przed publikacją w katalogu. Widzisz błąd? <a href="kontakt/index.html">Napisz do nas</a>. Pełny katalog z kryteriami: <a href="katalog/index.html">Mapa firm</a>.</p>
+  </div>
+</section>
+
+<section class="sekcja pulapki" aria-labelledby="h-pulapki">
+  <div class="wrap pulapki__siatka">
+    <div>
+      <h2 id="h-pulapki" class="h-2xl">Biało-czerwone opakowanie niczego nie dowodzi.</h2>
+      <p class="lead">Polskość ma wartość rynkową, więc łatwo ją udawać. Trzy rzeczy, które warto wiedzieć przed półką.</p>
+      <a class="link-dalej" href="jak-rozpoznac/index.html">Jak rozpoznać polski produkt</a>
+    </div>
+    <ol class="pulapki__lista">
+      <li>
+        <p class="pulapki__liczba">590</p>
+        <p><b>To nie dowód polskości.</b> Prefiks kodu kreskowego mówi tylko, że firma zarejestrowała kod w GS1 Polska. Nie mówi, gdzie produkt powstał ani do kogo należy firma.</p>
+        <p class="zrodlo">GS1 Polska, <a href="https://gs1pl.org/prefiks-gs1-firmy-a-prefiksy-gs1/" target="_blank" rel="noopener">prefiks GS1 firmy a prefiksy GS1</a>.</p>
+      </li>
+      <li>
+        <p class="pulapki__liczba">75%</p>
+        <p><b>Tyle polskich składników musi mieć przetworzona żywność ze znakiem „Produkt polski”.</b> Znak mówi o produkcji i surowcach. O kapitale właściciela marki nie mówi nic.</p>
+        <p class="zrodlo">Ustawa o jakości handlowej artykułów rolno-spożywczych, art. 7b, obowiązuje od 1.01.2017.</p>
+      </li>
+      <li>
+        <p class="pulapki__liczba">60,1 mln zł</p>
+        <p><b>Tyle wyniosła kara UOKiK dla jednej sieci</b> za oznaczanie zagranicznych warzyw i owoców jako polskich (2021). Urząd uznał, że informacja o pochodzeniu realnie wpływa na decyzje klientów.</p>
+        <p class="zrodlo">UOKiK, decyzja wobec Jerónimo Martins Polska, za: <a href="https://notesfrompoland.com/2021/04/26/portuguese-owned-supermarkets-fined-for-mislabelling-foreign-products-as-polish/" target="_blank" rel="noopener">Notes from Poland, 26.04.2021</a>.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="sekcja adres" id="deklaracja" aria-labelledby="h-adres">
+  <div class="wrap adres__siatka">
+    <div>
+      <h2 id="h-adres" class="h-2xl">Polskie to adres, nie pochodzenie.</h2>
+      <p class="lead adres__lead">Polska firma to firma, która tu ma siedzibę, tu produkuje i tu płaci podatki. Jej założycielka może pochodzić z Wrocławia, z Kijowa albo z Lyonu. Dla Twojej okolicy liczy się, gdzie trafia pensja i podatek.</p>
+      <p>Nie mówimy „nie kupuj zagranicznego”. Mówimy: kiedy masz wybór, sprawdź, co zostanie tutaj.</p>
+      <a class="link-dalej" href="manifest/index.html">Przeczytaj manifest</a>
+    </div>
+    <div class="deklaracja-karta">
+      <h3 class="h-xl">Podpisz pod paragonem.</h3>
+      <p class="maly">Trzy proste zobowiązania. Żadnych składek, żadnych bojkotów.</p>
+      <ol class="zob">
+        <li>Kiedy mam porównywalny wybór, sprawdzam, czy produkt jest z Polski.</li>
+        <li>Raz w miesiącu świadomie kupuję coś od polskiej firmy, której wcześniej nie znałem(-am).</li>
+        <li>Gdy znajdę dobrą polską firmę, mówię o niej innym.</li>
       </ol>
+      <a class="cta" href="deklaracja/index.html">Podpisz deklarację w 30 sekund</a>
+      <p class="maly">Po podpisie dostajesz jeden e-mail z linkiem. Kliknięcie dopisuje Cię do licznika kampanii.</p>
     </div>
-  </section>
+  </div>
+</section>
 
+<section class="sekcja dalej" aria-labelledby="h-dalej">
+  <div class="wrap dalej__siatka">
+    <div class="dalej__firmy">
+      <h2 id="h-dalej" class="h-xl">Robisz to w Polsce? Pokaż to.</h2>
+      <p>Wpis do katalogu jest bezpłatny. Wypełniasz zgłoszenie, a my sprawdzamy siedzibę, produkcję i kapitał w rejestrach publicznych. Nie sprzedajemy miejsc na mapie.</p>
+      <p><a class="cta" href="zglos-firme/index.html">Zgłoś firmę</a> <a class="link-dalej" href="zasady-katalogu/index.html">Zobacz kryteria</a></p>
+    </div>
+    <div class="dalej__ludzie">
+      <h2 class="h-xl">Jedna osoba to paragon. Tysiąc to rynek.</h2>
+      <p>Udostępnij kampanię, zostań ambasadorem albo zaproś nas do swojej gminy, szkoły czy redakcji.</p>
+      <ul class="dalej__linki">
+        <li><a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fpostawnapolskie.pl%2F" target="_blank" rel="noopener">Udostępnij na Facebooku</a></li>
+        <li><a href="https://x.com/intent/post?text=Kupujesz%20tu.%20Zostaje%20tu.%20Policz%20sw%C3%B3j%20paragon%3A&amp;url=https%3A%2F%2Fpostawnapolskie.pl%2F&amp;hashtags=PostawNaPolskie" target="_blank" rel="noopener">Udostępnij na X</a></li>
+        <li><a href="dolacz/index.html">Ambasadorzy i partnerzy</a></li>
+        <li><a href="media/index.html">Pakiet dla mediów</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 </main>
-
-<!-- Etykieta na mobile: pasek na dole + arkusz (bottom sheet). Treść etykiety JS przenosi do arkusza przy otwarciu. -->
-<button class="etk-pasek" type="button" data-etk-open aria-haspopup="dialog" aria-controls="etk-arkusz">
-  <span class="etk-pasek__kod" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
-  <span class="etk-pasek__tekst">Etykieta <span data-etk-licznik>0</span>/6</span>
-  <span class="etk-pasek__otworz" aria-hidden="true">Otwórz</span>
-</button>
-<dialog class="etk-arkusz" id="etk-arkusz" aria-labelledby="etk-tytul">
-  <button class="menu-btn etk-arkusz__zamknij" type="button" data-etk-close>Zamknij</button>
-</dialog>
-
 <footer class="stopka">
   <div class="wrap">
     <div class="stopka__siatka">
@@ -428,8 +326,8 @@
         <dl class="wiersze">
           <div class="wiersz"><dt>Nazwa</dt><dd>Postaw na Polskie</dd></div>
           <div class="wiersz"><dt>Rodzaj</dt><dd>Kampania społeczna</dd></div>
-          <div class="wiersz"><dt>Organizator</dt><dd>[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</dd></div>
-          <div class="wiersz"><dt>Kontakt</dt><dd>[WYPEŁNIA KLIENT: e-mail]</dd></div>
+          <div class="wiersz"><dt>Organizator</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: nazwa, KRS/NIP, adres]</span></dd></div>
+          <div class="wiersz"><dt>Kontakt</dt><dd><span class="do-uzupelnienia">[WYPEŁNIA KLIENT: e-mail]</span></dd></div>
         </dl>
       </div>
       <nav aria-label="Kampania">
@@ -437,8 +335,9 @@
         <ul>
           <li><a href="manifest/index.html">Manifest</a></li>
           <li><a href="dlaczego/index.html">Dowody</a></li>
-          <li><a href="katalog/index.html">Katalog</a></li>
+          <li><a href="katalog/index.html">Mapa firm</a></li>
           <li><a href="zasady-katalogu/index.html">Zasady katalogu</a></li>
+          <li><a href="zglos-firme/index.html">Zgłoś firmę</a></li>
           <li><a href="dla-firm/index.html">Dla firm</a></li>
           <li><a href="media/index.html">Media</a></li>
           <li><a href="kontakt/index.html">Kontakt</a></li>
@@ -451,12 +350,17 @@
           <li><a href="prywatnosc/index.html">Prywatność i cookies</a></li>
           <li><a href="dostepnosc/index.html">Dostępność</a></li>
         </ul>
-        <div class="kod-kreskowy" role="img" aria-label="Ozdobny kod kreskowy"></div>
       </nav>
     </div>
-    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. [WYPEŁNIA KLIENT: potwierdzić]</p>
-    <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    <p class="stopka__deklaracja">Postaw na Polskie to kampania społeczna. Nie jest związana z żadną partią. Nie przyjmuje opłat za wpisy do katalogu. <span class="do-uzupelnienia">[WYPEŁNIA KLIENT: potwierdzić]</span></p>
+    <div class="stopka__dol">
+      <p class="stopka__zdjecia">Zdjęcia: Wikimedia Commons, licencje CC0 i CC BY (autor i licencja w podpisie każdego zdjęcia). Mapa: Natural Earth, domena publiczna.</p>
+      <p class="footer-copy">© <span id="year">2026</span> Copyright by <a href="https://www.pflgroup.pl" target="_blank" rel="noopener">PFL Group</a>. Wszelkie prawa zastrzeżone.</p>
+    </div>
   </div>
 </footer>
+<!-- FIRMY:START -->
+<script id="firmy" type="application/json">[{"id": "fakro", "nazwa": "Fakro", "krotko": "Fakro", "kategoria": "okna dachowe", "miasto": "Nowy Sącz", "miasto_opis": "Siedziba: Nowy Sącz, woj. małopolskie", "kapital": "polski, rodzinny", "fakt": "Firmę zarejestrowano w styczniu 1991 r. w przydomowym garażu w Nowym Sączu.", "siedziba_zr": "fakro.pl, kontakt", "siedziba_url": "https://www.fakro.pl/kontakt", "kapital_zr": "Fakro, historia firmy", "kapital_url": "https://www.fakro.co.uk/information-about-the-company/history/", "fakt_zr": "Fakro, historia", "fakt_url": "https://www.fakro.com/information-about-the-company/history/"}, {"id": "adamed", "nazwa": "Adamed", "krotko": "Adamed", "kategoria": "farmacja", "miasto": "Pieńków (gm. Czosnów)", "miasto_opis": "Siedziba: Pieńków (gm. Czosnów), woj. mazowieckie", "kapital": "polski, rodzinny", "fakt": "Adamed założył w 1986 r. Marian Adamkiewicz, a w 2000 r. kierownictwo przejął jego syn Maciej.", "siedziba_zr": "rejestr.io, KRS 0000116926", "siedziba_url": "https://rejestr.io/krs/116926", "kapital_zr": "Pracuj.pl, profil pracodawcy Adamed", "kapital_url": "https://pracodawcy.pracuj.pl/company/18797168", "fakt_zr": "Forsal, „Lata badań i setki wdrożeń”", "fakt_url": "https://forsal.pl/artykuly/1132422,lata-badan-i-setki-wdrozen.html"}, {"id": "amica", "nazwa": "Amica", "krotko": "Amica", "kategoria": "AGD", "miasto": "Wronki", "miasto_opis": "Siedziba: Wronki, woj. wielkopolskie", "kapital": "polski, giełdowy, kontrola Holdingu Wronki (51,75% głosów)", "fakt": "W 1945 r. we Wronkach powstała Fabryka Wyrobów Metalowych, a w 1957 r. wyprodukowano tam pierwszą wolnostojącą kuchnię węglowo-gazową.", "siedziba_zr": "Bankier.pl, dane podstawowe Amica", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/AMICA/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat Amica", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/AMICA/akcjonariat", "fakt_zr": "Amica, informacje o spółce", "fakt_url": "https://ir.amica.pl/en/company"}, {"id": "ccc", "nazwa": "CCC (od 2026 r. MODIVO S.A.)", "krotko": "CCC", "kategoria": "obuwie", "miasto": "Polkowice", "miasto_opis": "Siedziba: Polkowice, woj. dolnośląskie", "kapital": "polski, giełdowy, kontrola założyciela (38,52% głosów)", "fakt": "Dariusz Miłek zarejestrował spółkę CCC w 1999 r., a w 2001 r. otwarto centrum magazynowe i siedzibę w Polkowicach.", "siedziba_zr": "MODIVO, struktura akcjonariatu", "siedziba_url": "https://modivoplatform.com/en/ownership-structure", "kapital_zr": "MODIVO, struktura akcjonariatu", "kapital_url": "https://modivoplatform.com/en/ownership-structure", "fakt_zr": "MODIVO, historia firmy", "fakt_url": "https://modivoplatform.com/en/company-history"}, {"id": "dino", "nazwa": "Dino", "krotko": "Dino", "kategoria": "handel spożywczy", "miasto": "Krotoszyn", "miasto_opis": "Siedziba: Krotoszyn, woj. wielkopolskie", "kapital": "polski, giełdowy, kontrola założyciela (50,99%)", "fakt": "Tomasz Biernacki otworzył pierwszy sklep sieci w Krotoszynie w 1999 r.", "siedziba_zr": "Bankier.pl, dane podstawowe Dino Polska", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/DINOPL/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat Dino Polska", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/DINOPL/akcjonariat", "fakt_zr": "Wikipedia (EN), Dino Polska", "fakt_url": "https://en.wikipedia.org/wiki/Dino_Polska"}, {"id": "dr-irena-eris", "nazwa": "Dr Irena Eris", "krotko": "Dr Irena Eris", "kategoria": "kosmetyki", "miasto": "Piaseczno", "miasto_opis": "Siedziba: Piaseczno, woj. mazowieckie", "kapital": "polski, rodzinny", "fakt": "Irena Eris i Henryk Orfinger założyli firmę jesienią 1983 r. jako działalność rzemieślniczą.", "siedziba_zr": "bizraport.pl, KRS 0000051003", "siedziba_url": "https://www.bizraport.pl/krs/0000051003/dr-irena-eris-spolka-akcyjna", "kapital_zr": "Parkiet, „Kim jest dr Irena Eris”", "kapital_url": "https://www.parkiet.com/firmy/art38668531-kim-jest-dr-irena-eris", "fakt_zr": "Parkiet", "fakt_url": "https://www.parkiet.com/firmy/art38668531-kim-jest-dr-irena-eris"}, {"id": "drutex", "nazwa": "Drutex", "krotko": "Drutex", "kategoria": "okna i drzwi", "miasto": "Bytów", "miasto_opis": "Siedziba: Bytów, woj. pomorskie", "kapital": "polski, rodzinny", "fakt": "Leszek Gierszewski założył firmę w 1985 r. w Wiklinie pod Słupskiem jako wytwórnię wyrobów z drutu; w 1991 r. przeniósł ją do Bytowa.", "siedziba_zr": "Drutex, akcjonariusze", "siedziba_url": "https://www.drutex.pl/nl/shareholders", "kapital_zr": "Money.pl (12.2025)", "kapital_url": "https://www.money.pl/gospodarka/leszek-gierszewski-nie-zyje-wiadomo-co-dalej-z-firma-drutex-7229858564651936a.html", "fakt_zr": "Drutex, 35-lecie firmy", "fakt_url": "https://www.drutex.pl/en/news/drutex-swietuje-35-lecie.html"}, {"id": "grycan", "nazwa": "Grycan", "krotko": "Grycan", "kategoria": "lody", "miasto": "Majdan (gm. Wiązowna)", "miasto_opis": "Siedziba: Majdan (gm. Wiązowna), woj. mazowieckie", "kapital": "polski, rodzinny", "fakt": "Lody Grycan powstają w podwarszawskim zakładzie w Majdanie, który produkuje od 60 do 100 smaków.", "siedziba_zr": "grycan.pl, kontakt", "siedziba_url": "https://grycan.pl/kontakt", "kapital_zr": "Forbes.pl, wywiad ze Zbigniewem Grycanem (2025)", "kapital_url": "https://www.forbes.pl/biznes/zbigniew-grycan-dla-forbes-o-historii-marki-inflacji-i-pandemii-o-cenach-lodow-i/jrkd0l4", "fakt_zr": "ZUT, case study Grycan (2017)", "fakt_url": "https://ekonomia.zut.edu.pl/fileadmin/pliki/pliki_jednostek/wydzialy/ekonomiczny/DLA_SZKOL/2017_r.Grycan_case_study_XIII_Konkurs_Wiedzy_Ekonomicznej_.pdf"}, {"id": "kgs", "nazwa": "Krajowa Grupa Spożywcza", "krotko": "KGS", "kategoria": "żywność (cukier)", "miasto": "Toruń", "miasto_opis": "Siedziba: Toruń, woj. kujawsko-pomorskie", "kapital": "Skarb Państwa (większościowy)", "fakt": "Krajowa Grupa Spożywcza powstała w 2022 r. na bazie Krajowej Spółki Cukrowej.", "siedziba_zr": "rejestr.io, KRS 0000084678", "siedziba_url": "https://rejestr.io/krs/84678", "kapital_zr": "Rzeczpospolita, „Państwowy holding spożywczy już oficjalnie powstał”", "kapital_url": "https://www.rp.pl/rolnictwo/art36173461-panstwowy-holding-spozywczy-juz-oficjalnie-powstal", "fakt_zr": "Rzeczpospolita", "fakt_url": "https://www.rp.pl/rolnictwo/art36173461-panstwowy-holding-spozywczy-juz-oficjalnie-powstal"}, {"id": "lot", "nazwa": "PLL LOT", "krotko": "LOT", "kategoria": "lotnictwo", "miasto": "Warszawa", "miasto_opis": "Siedziba: Warszawa, woj. mazowieckie", "kapital": "Skarb Państwa (bezpośrednio i przez Polską Grupę Lotniczą)", "fakt": "LOT powstał 29 grudnia 1928 r., a 1 stycznia 1929 r. uruchomił regularne loty z Warszawy do Bydgoszczy i Katowic.", "siedziba_zr": "Wikipedia (EN), LOT Polish Airlines", "siedziba_url": "https://en.wikipedia.org/wiki/LOT_Polish_Airlines", "kapital_zr": "LOT, struktura właścicielska", "kapital_url": "https://lot.com/al/en/corporate/ownership-structure", "fakt_zr": "Radio Kraków, 95 lat LOT", "fakt_url": "https://www.radiokrakow.pl/aktualnosci/95-lat-temu-powstaly-polskie-linie-lotnicze-lot/"}, {"id": "lpp", "nazwa": "LPP (Reserved, Sinsay, Mohito)", "krotko": "LPP", "kategoria": "odzież", "miasto": "Gdańsk", "miasto_opis": "Siedziba: Gdańsk, woj. pomorskie", "kapital": "polski, giełdowy, kontrola założycieli przez fundację (60,7% głosów)", "fakt": "Marek Piechocki i Jerzy Lubianiec założyli firmę odzieżową w Gdańsku w 1991 r.; nazwa LPP pochodzi od inicjałów wspólników.", "siedziba_zr": "LPP, zawiadomienie z 2022 r.", "siedziba_url": "https://www.lpp.com/wp-content/uploads/2022/05/Attachment-CR-24-2022-Notification-701-of-the-Act-on-Public-Offering-SSF.pdf", "kapital_zr": "LPP, struktura akcjonariatu", "kapital_url": "https://www.lpp.com/en/investor-relations/lpp-on-the-stock-exchange/shareholding-structure/", "fakt_zr": "Wikipedia (EN), LPP", "fakt_url": "https://en.wikipedia.org/wiki/LPP_(company)"}, {"id": "maspex", "nazwa": "Maspex (Tymbark, Kubuś, Lubella)", "krotko": "Maspex", "kategoria": "żywność i napoje", "miasto": "Wadowice", "miasto_opis": "Siedziba: Wadowice, woj. małopolskie", "kapital": "polski, prywatny (założyciele)", "fakt": "Maspex założyło w 1990 r. w Wadowicach pięciu wspólników z Krzysztofem Pawińskim na czele, a firma zaczynała od zabielaczy do kawy.", "siedziba_zr": "rejestr.io, KRS 0000898248, Grupa Maspex sp. z o.o.", "siedziba_url": "https://rejestr.io/krs/898248", "kapital_zr": "PAIH (expo.gov.pl), profil Grupy Maspex", "kapital_url": "https://expo.gov.pl/en/partner/maspex-group/", "fakt_zr": "Forbes.pl, sylwetka Krzysztofa Pawińskiego", "fakt_url": "https://www.forbes.pl/sylwetka/krzysztof-pawinski"}, {"id": "mennica-polska", "nazwa": "Mennica Polska", "krotko": "Mennica Polska", "kategoria": "mennica, numizmatyka", "miasto": "Warszawa", "miasto_opis": "Siedziba: Warszawa, woj. mazowieckie", "kapital": "polski, giełdowy, kontrola rodziny Jakubasów", "fakt": "Mennica Polska wywodzi się z mennicy warszawskiej działającej od 1766 r.", "siedziba_zr": "Mennica Polska, kontakt", "siedziba_url": "https://en.mennica.com.pl/contact", "kapital_zr": "Bankier.pl, akcjonariat Mennica Polska", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/MENNICA/akcjonariat", "fakt_zr": "Numista, Mint of Poland (1766–)", "fakt_url": "https://pl.numista.com/catalogue/mint.php?id=27"}, {"id": "mlekovita", "nazwa": "Mlekovita", "krotko": "Mlekovita", "kategoria": "nabiał", "miasto": "Wysokie Mazowieckie", "miasto_opis": "Siedziba: Wysokie Mazowieckie, woj. podlaskie", "kapital": "polski, spółdzielczy", "fakt": "Zakład mleczarski w Wysokiem Mazowieckiem powstał w 1928 r., zatrudniał ok. 30 osób i produkował sery oraz masło.", "siedziba_zr": "rejestr.io, KRS 0000074309, SM Mlekovita", "siedziba_url": "https://rejestr.io/krs/74309", "kapital_zr": "rejestr.io, forma prawna: spółdzielnia", "kapital_url": "https://rejestr.io/krs/74309", "fakt_zr": "Wikipedia (EN), Mlekovita", "fakt_url": "https://en.wikipedia.org/wiki/Mlekovita"}, {"id": "laciate-mlekpol", "nazwa": "Mlekpol (Łaciate)", "krotko": "Mlekpol", "kategoria": "nabiał", "miasto": "Grajewo", "miasto_opis": "Siedziba: Grajewo, woj. podlaskie", "kapital": "polski, spółdzielczy", "fakt": "Spółdzielnię Mleczarską w Grajewie utworzono 12 listopada 1980 r., a mleko Łaciate trafiło na rynek w 1995 r.", "siedziba_zr": "imsig.pl, KRS 0000045142", "siedziba_url": "https://www.imsig.pl/krs/0000045142", "kapital_zr": "Mlekpol, historia spółdzielni", "kapital_url": "https://mlekpol.com.pl/index.php/en/about-company/history/", "fakt_zr": "Mlekpol, historia", "fakt_url": "https://mlekpol.com.pl/index.php/en/about-company/history/"}, {"id": "mokate", "nazwa": "Mokate", "krotko": "Mokate", "kategoria": "kawa i herbata", "miasto": "Ustroń", "miasto_opis": "Siedziba: Ustroń, woj. śląskie", "kapital": "polski, rodzinny (rodzina Mokrysz)", "fakt": "W 1990 r. Teresa Mokrysz przejęła rodzinny biznes i nadała mu nazwę Mokate (od MOkrysz, KAzimierz, TEresa).", "siedziba_zr": "aleo.com, KRS 0000010037", "siedziba_url": "https://aleo.com/pl/firma/mokate-spolka-akcyjna", "kapital_zr": "Mokate, o firmie", "kapital_url": "https://old.mokate.com/en/about-company", "fakt_zr": "Mokate, o firmie", "fakt_url": "https://old.mokate.com/en/about-company"}, {"id": "newag", "nazwa": "Newag", "krotko": "Newag", "kategoria": "tabor kolejowy", "miasto": "Nowy Sącz", "miasto_opis": "Siedziba: Nowy Sącz, woj. małopolskie", "kapital": "polski, giełdowy, kontrola Zbigniewa Jakubasa (50,25%)", "fakt": "W 1876 r. w Nowym Sączu utworzono Cesarsko-Królewskie Warsztaty Kolejowe, z których wywodzi się Newag.", "siedziba_zr": "imsig.pl, KRS 0000066315", "siedziba_url": "https://www.imsig.pl/krs/0000066315", "kapital_zr": "Bankier.pl, akcjonariat Newag", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/NEWAG/akcjonariat", "fakt_zr": "Newag, historia", "fakt_url": "https://newag.pl/en/?p=16"}, {"id": "orlen", "nazwa": "Orlen", "krotko": "Orlen", "kategoria": "paliwa i energia", "miasto": "Płock", "miasto_opis": "Siedziba: Płock, woj. mazowieckie", "kapital": "Skarb Państwa (49,89% głosów)", "fakt": "17 sierpnia 1964 r. do zbiorników rafinerii w Płocku wpłynęły pierwsze tony benzyny.", "siedziba_zr": "Bankier.pl, dane podstawowe Orlen", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/PKNORLEN/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat Orlen", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/PKNORLEN/akcjonariat", "fakt_zr": "Auto Świat, „Orlen to już pięćdziesiąt lat”", "fakt_url": "https://www.auto-swiat.pl/wiadomosci/aktualnosci/orlen-to-juz-piecdziesiat-lat/v332fkd"}, {"id": "pesa", "nazwa": "Pesa Bydgoszcz", "krotko": "Pesa", "kategoria": "tabor kolejowy", "miasto": "Bydgoszcz", "miasto_opis": "Siedziba: Bydgoszcz, woj. kujawsko-pomorskie", "kapital": "Skarb Państwa (pośrednio, przez Polski Fundusz Rozwoju)", "fakt": "Zakład powstał w 1851 r. jako warsztat naprawczy kolei w Bydgoszczy.", "siedziba_zr": "rejestr.io, KRS 0000036552", "siedziba_url": "https://rejestr.io/krs/36552", "kapital_zr": "Rzeczpospolita, „PFR przejmie całość udziałów w Pesie”", "kapital_url": "https://www.rp.pl/transport/art1937061-pfr-przejmie-calosc-udzialow-w-pesa", "fakt_zr": "Komisja Europejska, projekt PESA Bydgoszcz", "fakt_url": "https://ec.europa.eu/regional_policy/en/projects/poland/new-production-line-at-pesa-bydgoszcz-sa-facilitates-innovation-in-railway-vehicles-manufacturing"}, {"id": "pko-bank-polski", "nazwa": "PKO Bank Polski", "krotko": "PKO BP", "kategoria": "bankowość", "miasto": "Warszawa", "miasto_opis": "Siedziba: Warszawa, woj. mazowieckie", "kapital": "Skarb Państwa (największy akcjonariusz, 29,43% głosów)", "fakt": "Pocztową Kasę Oszczędności utworzono dekretem z 7 lutego 1919 r., który podpisali Józef Piłsudski, Ignacy Paderewski i Hubert Linde.", "siedziba_zr": "Bankier.pl, dane podstawowe PKO BP", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/PKOBP/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat PKO BP", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/PKOBP/akcjonariat", "fakt_zr": "PKO BP, raport roczny 2023, historia", "fakt_url": "https://raportroczny2023.pkobp.pl/en/about-us/history/"}, {"id": "polpharma", "nazwa": "Polpharma", "krotko": "Polpharma", "kategoria": "farmacja", "miasto": "Starogard Gdański", "miasto_opis": "Siedziba: Starogard Gdański, woj. pomorskie", "kapital": "polski, prywatny (właściciel Jerzy Starak)", "fakt": "W 1935 r. w Starogardzie Gdańskim powstała Fabryka Chemiczno-Farmaceutyczna „Polpharma”; w 2000 r. spółka przeszła w ręce polskich inwestorów.", "siedziba_zr": "rejestr.io, KRS 0000127044", "siedziba_url": "https://rejestr.io/krs/127044", "kapital_zr": "Polpharma, komunikat z 10.2025", "kapital_url": "https://polpharma.pl/en/polpharma-group-announces-leadership-transition-sebastian-szymanek-appointed-as-its-new-president/", "fakt_zr": "Polpharma, historia", "fakt_url": "https://polpharma.pl/en/about-us/history/"}, {"id": "selena", "nazwa": "Selena (Tytan)", "krotko": "Selena", "kategoria": "chemia budowlana", "miasto": "Wrocław", "miasto_opis": "Siedziba: Wrocław, woj. dolnośląskie", "kapital": "polski, giełdowy, kontrola założyciela", "fakt": "Krzysztof Domarecki założył Selenę w 1992 r. jako lokalnego dystrybutora materiałów budowlanych.", "siedziba_zr": "Bankier.pl, dane podstawowe Selena FM", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/SELENAFM/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat Selena FM", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/SELENAFM/akcjonariat", "fakt_zr": "Interia, Krzysztof Domarecki", "fakt_url": "https://biznes.interia.pl/tematy-krzysztof-domarecki,gsbi,5186"}, {"id": "sniezka", "nazwa": "Śnieżka", "krotko": "Śnieżka", "kategoria": "farby", "miasto": "Warszawa", "miasto_opis": "Siedziba: Warszawa, woj. mazowieckie", "kapital": "polski, giełdowy, rodziny założycieli", "fakt": "Historia grupy sięga 1984 r., gdy rozpoczęto produkcję farb. Siedziba spółki jest w Warszawie, zakład w Lubzinie.", "siedziba_zr": "Bankier.pl, dane podstawowe Śnieżka", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/SNIEZKA/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat Śnieżka", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/SNIEZKA/akcjonariat", "fakt_zr": "Śnieżka, raport roczny 2018, kamienie milowe", "fakt_url": "https://raportroczny2018.sniezka.pl/en/o-nas/kamienie-milowe"}, {"id": "tarczynski", "nazwa": "Tarczyński", "krotko": "Tarczyński", "kategoria": "wędliny", "miasto": "Ujeździec Mały (gm. Trzebnica)", "miasto_opis": "Siedziba: Ujeździec Mały (gm. Trzebnica), woj. dolnośląskie", "kapital": "polski, giełdowy, kontrola rodziny założyciela (80,24% głosów)", "fakt": "Zakład Przetwórstwa Mięsnego Jacka Tarczyńskiego powstał w 1989 r. w Sułowie koło Milicza.", "siedziba_zr": "Bankier.pl, dane podstawowe Tarczyński", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/TARCZYNSKI/podstawowe-dane", "kapital_zr": "Tarczyński, relacje inwestorskie", "kapital_url": "https://relacje-inwestorskie.grupatarczynski.pl/?p=2062", "fakt_zr": "Wikipedia (EN), Tarczyński Group", "fakt_url": "https://en.wikipedia.org/wiki/Tarczy%C5%84ski_Group"}, {"id": "vox", "nazwa": "VOX", "krotko": "VOX", "kategoria": "meble", "miasto": "Czerwonak", "miasto_opis": "Siedziba: Czerwonak, woj. wielkopolskie", "kapital": "polski, rodzinny (Voelkel)", "fakt": "Meble VOX powstają w Czarnkowie, a w Czerwonaku pod Poznaniem działają zakłady Profile VOX.", "siedziba_zr": "VOX, regulamin akcji (dane spółki)", "siedziba_url": "https://api-bw.vox.pl/file/page/content/Regulamin-akcji-promo-meble-tapicerowane.pdf", "kapital_zr": "Super Biznes, wywiad z właścicielami", "kapital_url": "https://superbiz.se.pl/firma/jak-odniesc-sukces-w-branzy-meblarskiej-wywiad-aa-WrUr-XaNx-MEXS.html", "fakt_zr": "Super Biznes, wywiad", "fakt_url": "https://superbiz.se.pl/firma/jak-odniesc-sukces-w-branzy-meblarskiej-wywiad-aa-WrUr-XaNx-MEXS.html"}, {"id": "vrg", "nazwa": "VRG (Vistula, Bytom, Wólczanka, W.Kruk)", "krotko": "VRG", "kategoria": "odzież i biżuteria", "miasto": "Kraków", "miasto_opis": "Siedziba: Kraków, woj. małopolskie", "kapital": "polski, giełdowy; największy akcjonariusz to Colian i Jan Kolański (42,81%)", "fakt": "Przedsiębiorstwo, z którego wywodzi się Vistula, utworzono w Krakowie 10 października 1948 r. jako zakłady przemysłu odzieżowego.", "siedziba_zr": "Bankier.pl, dane podstawowe VRG", "siedziba_url": "https://www.bankier.pl/gielda/notowania/akcje/VRG/podstawowe-dane", "kapital_zr": "Bankier.pl, akcjonariat VRG", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/VRG/akcjonariat", "fakt_zr": "VRG, sprawozdanie zarządu 2021", "fakt_url": "https://www.bankier.pl/static/att/emitent/2022-04/GK-VRG-SzD-2021-12-31-pl_202204081769188542.xhtml"}, {"id": "wisniowski", "nazwa": "Wiśniowski", "krotko": "Wiśniowski", "kategoria": "bramy, ogrodzenia, drzwi", "miasto": "Wielogłowy", "miasto_opis": "Siedziba: Wielogłowy, woj. małopolskie", "kapital": "polski, prywatny (założyciel ma niemal 100% udziałów)", "fakt": "Andrzej Wiśniowski założył firmę w 1989 r. w Wielogłowach pod Nowym Sączem, gdzie produkuje bramy, ogrodzenia, okna i drzwi.", "siedziba_zr": "rejestr.io, KRS 0000174699", "siedziba_url": "https://rejestr.io/krs/174699", "kapital_zr": "XYZ.pl (1.10.2025)", "kapital_url": "https://xyz.pl/?p=118892", "fakt_zr": "XYZ.pl (1.10.2025)", "fakt_url": "https://xyz.pl/?p=118892"}, {"id": "wittchen", "nazwa": "Wittchen", "krotko": "Wittchen", "kategoria": "galanteria skórzana", "miasto": "Palmiry (gm. Czosnów)", "miasto_opis": "Siedziba: Palmiry (gm. Czosnów), woj. mazowieckie", "kapital": "polski, rodzinny (Fundacja Rodziny Wittchen, 59,63%)", "fakt": "Firmę założył w 1990 r. Jędrzej Wittchen, który prowadzi ją razem z żoną Moniką.", "siedziba_zr": "rejestr.io, KRS 0000352760", "siedziba_url": "https://rejestr.io/krs/352760/wittchen", "kapital_zr": "Bankier.pl, akcjonariat Wittchen", "kapital_url": "https://www.bankier.pl/gielda/notowania/akcje/WITTCHEN/akcjonariat", "fakt_zr": "Wittchen, o firmie", "fakt_url": "https://www.wittchen.com/en-US/o-firmie"}, {"id": "ziaja", "nazwa": "Ziaja", "krotko": "Ziaja", "kategoria": "kosmetyki", "miasto": "Gdańsk", "miasto_opis": "Siedziba: Gdańsk, woj. pomorskie", "kapital": "polski, rodzinny", "fakt": "W 1989 r. farmaceuci Zenon i Aleksandra Ziajowie zaczęli w przydomowym garażu w Gdańsku produkować krem oliwkowy.", "siedziba_zr": "ziaja.com, kontakt (KRS 0000021573)", "siedziba_url": "https://ziaja.com/kontakt", "kapital_zr": "XYZ.pl, Poland Unpacked (2026)", "kapital_url": "https://xyz.pl/poland-unpacked/polands-cosmetics-success-story-looks-for-its-next-chapter-3621/", "fakt_zr": "Ziaja, historia firmy", "fakt_url": "https://ie.ziaja.com/company/ziaja-history"}]</script>
+<!-- FIRMY:END -->
 </body>
 </html>

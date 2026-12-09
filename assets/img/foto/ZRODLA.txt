@@ -1,0 +1,8 @@
+Zdjęcia: Wikimedia Commons, pobrane 2026-11-18, przeskalowane i zapisane jako WebP (bez innych zmian). Podpis autora i licencji jest przy każdym zdjęciu na stronie.
+chleb.webp     Piekarnia, Świebodzin. GeoMancer448, CC BY 4.0. https://commons.wikimedia.org/wiki/File:Bread_in_shop.jpg
+pierniki.webp  Formy piernikarskie, Muzeum Toruńskiego Piernika. Ptjackyll, CC0. https://commons.wikimedia.org/wiki/File:Gingerbread_molds.jpg
+ceramika.webp  Ceramika bolesławiecka, warsztat w Katowicach 2024. Aliceinthealice, CC0. https://commons.wikimedia.org/wiki/File:Boles%C5%82awiec_pottery_workshop_at_Wikimania_2024_05.jpg
+pociagi.webp   Newag Impuls i Pesa Elf 2, Katowice. RAIL P, CC0. https://commons.wikimedia.org/wiki/File:Newag_Impuls_%26_Pesa_Elf_2_Koleje_%C5%9Al%C4%85skie,_Katowice.jpg
+paczki.webp    Stoisko cukiernicze, Łódź. Magic Madzik, CC BY 2.0. https://commons.wikimedia.org/wiki/File:P%C4%85czki_for_Fat_Thursday.jpg
+hala.webp      Hala Mirowska, Warszawa. Cybularny, CC BY 4.0. https://commons.wikimedia.org/wiki/File:2026_Warszawa_Hala_Mirowska,_wn%C4%99trze,_4.jpg
+Mapa: kontur Natural Earth 1:50m Admin 0 (domena publiczna), przeliczony na siatkę kropek (assets/img/mapa-kropki.svg).
